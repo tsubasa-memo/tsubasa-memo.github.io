@@ -53,7 +53,7 @@ gtag('config', 'G-YYBFXHXMM6');
       "name": "GitHubのアカウントが無くてもクラウドセッションは使えますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ブラウザからは使えません。クラウドセッションはGitHubのリポジトリを取ってきて作業する仕組みで、GitHubとつないでいないと始められません。手元のリポジトリをターミナルから送る方法はありますが、Claude Codeとgitをターミナルで使う必要があります。"
+        "text": "2026年10月時点では、ブラウザからは使えませんでした。クラウドセッションはGitHubのリポジトリを取ってきて作業する仕組みで、GitHubとつないでいないと始められませんでした。手元のリポジトリをターミナルから送る方法はありますが、Claude Codeとgitをターミナルで使う必要があります。"
       }
     },
     {
@@ -110,7 +110,7 @@ gtag('config', 'G-YYBFXHXMM6');
     "url": "https://tsubasa-memo.github.io/"
   },
   "datePublished": "2026-10-25",
-  "dateModified": "2026-10-25",
+  "dateModified": "2026-11-29",
   "inLanguage": "ja"
 }
 </script>
@@ -206,7 +206,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <div class="article-tag">SEO・LLMO</div>
 <div class="article-tag">Webサイト運営</div>
 <h1 class="article-title">Claude Codeのクラウドセッションを使ったら、いつもの仕組みが動かず手間が増えた記録</h1>
-<div class="article-meta-line"><span>公開: 2026年10月25日</span><span>更新: 2026年10月25日</span></div>
+<div class="article-meta-line"><span>公開: 2026年10月25日</span><span>更新: 2026年11月29日</span></div>
 <p>こんにちは、ツバサです。</p>
 <p>2026年9月、Claude Codeの「クラウドセッション」で使えるクレジットが配られた。僕のアカウントにも届いた。もらったものは使わないと損だと思って、9月の終わりにこのブログの作業を1回だけクラウドセッションでやってみた。</p>
 <p>結論から書くと、僕の使い方では使ったら損だった。いつも手元のPCで動いている仕組みが、クラウドでは何も効いていなかったからだ。作業そのものは終わったが、その後の点検とやり直しに1か月近く手間がかかった。さらに10月の下旬、GitHubから届いたメールで、Claudeに「すべてのリポジトリに書き込める」権限を許可していたことにも気づいた。</p>
@@ -342,11 +342,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <tr><td>使い終わったら、アプリを外して承認を取り消す</td><td>使っていないアプリに権限を残さない</td></tr>
 </table>
 </div>
-<p>GitHubのアカウントを持っていない人は、ブラウザからだとクラウドセッションを始められない。GitHubとつないでいないと、画面にはGitHubのログインボタンしか出ない。手元のファイルをまとめて送る方法もあるが、ターミナルでClaude Codeとgitを使う必要があり、ふだんGitHubを使っていない人には手間が大きい。</p>
+<p>2026年10月時点では、GitHubのアカウントを持っていない人は、ブラウザからだとクラウドセッションを始められなかった。GitHubとつないでいないと、画面にはGitHubのログインボタンしか出なかった。手元のファイルをまとめて送る方法もあるが、ターミナルでClaude Codeとgitを使う必要があり、ふだんGitHubを使っていない人には手間が大きい。</p>
 <p>ブログをGitHub Pagesで公開している人は、GitHubのアカウントの入口が増えること自体にも気をつけたい。「<a href="static-vs-dynamic-site.html">静的サイトと動的サイトの違い｜セキュリティで静的サイトが有利な理由</a>」で、静的サイトでも残る入口として、GitHubのアカウントとトークンを挙げた。外部のアプリに渡している権限も、その入口の1つだ。</p>
 <div class="faq-section"><h2 id="sec7">FAQ</h2>
 <div class="faq-item"><p class="fq"><strong>Q. クラウドセッションのクレジットは、手元のClaude Codeにも使えますか？</strong></p><p class="fa">A. 使えません。Anthropicのヘルプでは、クレジットはクラウドセッション専用で、手元のClaude Codeには使えないとされています。</p></div>
-<div class="faq-item"><p class="fq"><strong>Q. GitHubのアカウントが無くてもクラウドセッションは使えますか？</strong></p><p class="fa">A. ブラウザからは使えません。クラウドセッションはGitHubのリポジトリを取ってきて作業する仕組みで、GitHubとつないでいないと始められません。手元のリポジトリをターミナルから送る方法はありますが、Claude Codeとgitをターミナルで使う必要があります。</p></div>
+<div class="faq-item"><p class="fq"><strong>Q. GitHubのアカウントが無くてもクラウドセッションは使えますか？</strong></p><p class="fa">A. 2026年10月時点では、ブラウザからは使えませんでした。クラウドセッションはGitHubのリポジトリを取ってきて作業する仕組みで、GitHubとつないでいないと始められませんでした。手元のリポジトリをターミナルから送る方法はありますが、Claude Codeとgitをターミナルで使う必要があります。</p></div>
 <div class="faq-item"><p class="fq"><strong>Q. クラウドセッションでも、手元と同じ設定やフックを効かせる方法はありますか？</strong></p><p class="fa">A. リポジトリにcommitした.claude/settings.jsonは読まれます。個人の設定（~/.claude/settings.json）、Gitの管理から外した.claude/settings.local.json、Gitのフックは届きません。公開リポジトリに入れたくない設定や検査は、クラウドでは効かせられません。</p></div>
 <div class="faq-item"><p class="fq"><strong>Q. ClaudeのGitHubアプリを外すと、手元のClaude Codeは使えなくなりますか？</strong></p><p class="fa">A. 使えます。外れるのはクラウドセッションからGitHubへのアクセスで、手元のClaude Codeは自分のPCのファイルとGitを使うので影響しません。</p></div>
 <div class="faq-item"><p class="fq"><strong>Q. GitHubから「Claudeが追加のアクセスを求めている」というメールが来たら、どうすればいいですか？</strong></p><p class="fa">A. 承認しなければ今の権限のまま変わりません。クラウドセッションを使っていないなら、承認せずにアプリを外し、承認も取り消しておくと安心です。</p></div>
