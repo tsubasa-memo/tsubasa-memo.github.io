@@ -16,10 +16,10 @@ gtag('config', 'G-YYBFXHXMM6');
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6503265021738697"
      crossorigin="anonymous"></script>
 <title>Google Search Console's Generative AI Report: What It Shows and Whether to Opt Out | ツバサのメモ帳</title>
-<meta name="description" content="Search Console now has a dedicated generative AI performance report showing impressions in AI Overviews and AI Mode — no click data yet. What the report contains, and how an e-commerce site should think about the AI opt-out toggle.">
+<meta name="description" content="See when people click your links in Google AI Overviews, AI Mode, and Discover, what query groups reveal, and when to consider opting out.">
 <meta name="keywords" content="Search Console generative AI report,AI Overviews impressions,AI Mode performance,Google AI opt-out,AI search analytics,GSC AI report,e-commerce AI search">
 <meta property="og:title" content="Google Search Console's Generative AI Report: What It Shows and Whether to Opt Out">
-<meta property="og:description" content="Search Console's new generative AI performance report separates AI Overviews and AI Mode impressions from regular search. What it shows, what's missing, and the opt-out decision for e-commerce sites.">
+<meta property="og:description" content="See when people click your links in Google AI Overviews, AI Mode, and Discover, what query groups reveal, and when to consider opting out.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://tsubasa-memo.github.io/gsc-ai-report-en.html">
@@ -29,7 +29,7 @@ gtag('config', 'G-YYBFXHXMM6');
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Google Search Console's Generative AI Report: What It Shows and Whether to Opt Out">
-<meta name="twitter:description" content="Search Console's new generative AI performance report separates AI Overviews and AI Mode impressions from regular search. What it shows, what's missing, and the opt-out decision for e-commerce sites.">
+<meta name="twitter:description" content="See when people click your links in Google AI Overviews, AI Mode, and Discover, what query groups reveal, and when to consider opting out.">
 <meta name="twitter:image" content="https://tsubasa-memo.github.io/og/gsc-ai-report.webp">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tsubasa-memo.github.io/gsc-ai-report-en.html">
@@ -69,8 +69,8 @@ gtag('config', 'G-YYBFXHXMM6');
     },
     {
       "@type": "Question",
-      "name": "Is the report worth checking if it has no click data?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Even without clicks, it shows for the first time which of your pages AI search is citing and which countries your AI exposure comes from. Pages gaining AI citations are pages AI treats as a source. Click data may be added later, and recording today's baseline has value." }
+      "name": "Can I see clicks or search queries in the generative AI report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Since December 1, 2026, the generative AI reports for Google Search and Discover have shown clicks and average CTR. Google does not show individual queries for AI Overviews or AI Mode. Search Console Insights is gradually rolling out groups of similar queries to a subset of properties." }
     }
   ]
 }
@@ -80,13 +80,13 @@ gtag('config', 'G-YYBFXHXMM6');
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Google Search Console's Generative AI Report: What It Shows and Whether to Opt Out",
-  "description": "Search Console now has a dedicated generative AI performance report showing impressions in AI Overviews and AI Mode — no click data yet. What the report contains, and how an e-commerce site should think about the AI opt-out toggle.",
+  "description": "See when people click your links in Google AI Overviews, AI Mode, and Discover, what query groups reveal, and when to consider opting out.",
   "url": "https://tsubasa-memo.github.io/gsc-ai-report-en.html",
   "image": "https://tsubasa-memo.github.io/og/gsc-ai-report.webp",
   "author": { "@type": "Person", "name": "Tsubasa", "url": "https://tsubasa-memo.github.io/about.html" },
   "publisher": { "@type": "Organization", "name": "ツバサのメモ帳", "url": "https://tsubasa-memo.github.io/" },
   "datePublished": "2026-08-07T00:00:00+09:00",
-  "dateModified": "2026-11-13T00:00:00+09:00",
+  "dateModified": "2026-12-02T00:00:00+09:00",
   "inLanguage": "en"
 }
 </script>
@@ -184,14 +184,14 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <h1 class="article-title">Google Search Console's Generative AI Report<br>What It Shows and Whether to Opt Out</h1>
 <div class="article-meta-line">
 <span>Published: August 7, 2026</span>
-<span>Updated: November 13, 2026</span>
+<span>Updated: December 2, 2026</span>
 </div>
 
 <p>Hi, I'm Tsubasa.</p>
 
-<p>On June 3, 2026, Google added a "Search Generative AI performance report" to Search Console. It's a report that shows how often your site appears in AI Overviews and AI Mode, separated out from regular search performance. The rollout began with a subset of websites, and on August 31, 2026 the report was released to all websites worldwide. Japanese site operators have reported that the data in the report begins on May 18, 2026; nothing earlier is backfilled.</p>
+<p>When your site appears in a Google AI answer, did anyone click through? Since December 1, 2026, Search Console has shown clicks and average click-through rate (CTR) alongside impressions in the generative AI reports for Google Search (AI Overviews and AI Mode) and Discover. At launch on June 3, the reports focused on impressions (source: <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" rel="noopener" target="_blank">Google Search Central, December 1, 2026</a>).</p>
 
-<p>Announced the same day was a test of an "opt-out" toggle — a switch that lets you exclude your site from AI search features entirely.</p>
+<p>On June 3, Google also announced a test of an opt-out setting for sites that want to stay out of its generative AI features.</p>
 
 <p>If you run an online store, you may be wondering two things: "are our product pages showing up in AI search at all?" and "would we be better off if they didn't?" This article walks through what the report contains and what the opt-out decision looks like for an e-commerce site.</p>
 
@@ -202,7 +202,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <ol>
 <li><a href="#sec1">What the Search Generative AI performance report tells you</a></li>
 <li><a href="#sec2">How big AI Overviews and AI Mode actually are — Google's own numbers</a></li>
-<li><a href="#sec3">What "no click data" means for an e-commerce manager</a></li>
+<li><a href="#sec3">What AI search clicks and CTR tell you</a></li>
 <li><a href="#sec4">The AI search opt-out toggle: should an e-commerce site use it?</a></li>
 <li><a href="#sec5">What to do if the report doesn't appear for your site</a></li>
 <li><a href="#sec6">FAQ</a></li>
@@ -212,17 +212,19 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <h2 id="sec1">What the Search Generative AI Performance Report Tells You</h2>
 
-<p>The new report takes the display data from Google Search's generative AI features (AI Overviews and AI Mode) plus Discover's AI features, and separates it out from the conventional performance report.</p>
+<p>The Search report isolates AI Overviews and AI Mode within Google Search. The Discover report covers Discover's generative AI features separately.</p>
 
 <p>AI-feature data was always in the regular performance report — just mixed in with ordinary search results. If your impressions rose, you couldn't tell whether it was because you appeared in AI Overviews or because you climbed in normal search. The new report isolates the AI portion.</p>
 
-<p>Five data points are available:</p>
+<p>The reports show three metrics and let you break them down by page, country, date, and, for Google Search, device.</p>
 
 <div class="table-wrap">
 <table class="spec-table">
 <thead><tr><th>Item</th><th>What it shows</th></tr></thead>
 <tbody>
 <tr><td>Impressions</td><td>How many times your URLs were displayed inside AI features</td></tr>
+<tr><td>Clicks</td><td>Clicks from the AI feature to your site</td></tr>
+<tr><td>Average CTR</td><td>Clicks divided by impressions</td></tr>
 <tr><td>Pages</td><td>Which URLs were cited by AI features</td></tr>
 <tr><td>Countries</td><td>Where the AI-driven impressions came from</td></tr>
 <tr><td>Devices</td><td>Desktop, mobile, etc. (Search report only)</td></tr>
@@ -239,7 +241,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </span>
 </a>
 
-<p>What's missing: click data. The report tells you that you were <em>displayed</em> in AI search — it cannot tell you how many people actually came to your site from there. That constraint deserves its own section, below.</p>
+<p>Individual AI search queries are not disclosed. A separate card in Search Console Insights groups similar queries for AI Overviews and AI Mode and reports their impressions. For groups with more than 100 impressions, it also shows the share of AI responses linking to your site in 20-point bands. The card is rolling out gradually to a subset of properties (source: <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" rel="noopener" target="_blank">Google Search Central, December 1, 2026</a>).</p>
 
 <h2 id="sec2">How Big AI Overviews and AI Mode Actually Are — Google's Own Numbers</h2>
 
@@ -251,25 +253,21 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <p>What an e-commerce manager can't afford to ignore: AI Mode search is growing at this scale, and until now there was no visibility at all into how your own site was being treated inside it. This report is the first window.</p>
 
-<h2 id="sec3">What "No Click Data" Means for an E-commerce Manager</h2>
+<h2 id="sec3">What AI search clicks and CTR tell you</h2>
 
-<p>Honestly, without click data, this report alone cannot quantify AI search's contribution to revenue.</p>
+<p>Start with the Pages tab. Impressions show which URLs appeared in AI results; clicks and CTR show which ones people opened and how often, relative to impressions. Compare the same page and the same date range before deciding which pages to review.</p>
 
-<p>There's plenty of research on AI search and click-through rates. Several outlets citing Semrush data have reported that 92–94% of AI Mode sessions end without a click. A SISTRIX analysis found the CTR for the #1 search position dropping from 27% to 11%. But results vary enormously by query type and industry, so applying those numbers directly to your own site is risky. Meanwhile, other data shows that sites cited in AI answers get more clicks than sites that aren't — which suggests being cited has value in itself.</p>
+<p>The Search generative AI report is part of Google Search's Web totals. Do not add its clicks or impressions to the Web totals; that would count them twice. Discover has a separate report.</p>
 
-<p>So is a click-less report worth looking at? I think it is, for two reasons.</p>
-
-<p>First: it tells you which pages AI is valuing. If you can see which of your product and category pages are being cited in AI search, that's a concrete basis for deciding which pages to strengthen first.</p>
-
-<p>Second: baseline recording. There's a good chance Google adds click data later. When that happens, comparing against last month requires having logged your impression trends starting now. One related note: GA4's default "AI Assistant" channel classifies traffic from sources like ChatGPT and Gemini — it does <em>not</em> cover clicks from AI Overviews or AI Mode, which are included in Organic Search. So GA4's channels can't separate out AI-search clicks on their own.</p>
+<p>Search Console stops at the click. It doesn't show whether the visitor bought something or submitted a form. Use your analytics to check what happened on the landing page, but don't attribute all organic-search conversions to AI Overviews or AI Mode.</p>
 
 <h2 id="sec4">The AI Search Opt-Out Toggle: Should an E-commerce Site Use It?</h2>
 
-<p>The other feature announced the same day is the opt-out — a setting that removes your site from AI search features.</p>
+<p>The opt-out setting announced on June 3 lets you exclude your site from Google’s generative AI features.</p>
 
 <p>The mechanism is simple: choose to exclude your site under Settings &gt; Search generative AI in Search Console, and your site stops appearing in AI Overviews, AI Mode, and Discover's AI features. Google has explicitly stated that this control is not used as a ranking signal for search results outside the generative AI features (source: <a href="https://www.engadget.com/2186257/google-will-allow-websites-to-exclude-themselves-from-ai-search-results/" target="_blank" rel="noopener noreferrer">Engadget, June 3, 2026</a>). In other words, it doesn't affect your regular Google rankings.</p>
 
-<p>The setting first went into testing with a subset of UK site owners. Engadget reported that the UK's Competition and Markets Authority (CMA) imposed a new rule on Google the same day, and suggested regulatory pressure may be behind the opt-out. According to Google's help page, the setting has since been released to all websites worldwide as of August 31, 2026, so sites in Japan can use it too.</p>
+<p>The setting first went into testing with a subset of UK site owners. Engadget reported that the UK's Competition and Markets Authority (CMA) imposed a new rule on Google on June 3, and suggested regulatory pressure may be behind the opt-out. According to Google's help page, the setting has since been released to all websites worldwide as of August 31, 2026, so sites in Japan can use it too.</p>
 
 <p>So should an e-commerce site use the opt-out?</p>
 
@@ -318,14 +316,14 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </div>
 
 <div class="faq-item">
-<p class="fq"><strong>Q. Is the report worth checking if it has no click data?</strong></p>
-<p class="fa">A. Yes. Even without clicks, it shows for the first time which of your pages AI search is citing and which countries your AI exposure comes from. Pages gaining AI citations are pages AI treats as a source. Click data may be added later, and recording today's baseline has value.</p>
+<p class="fq"><strong>Q. Can I see clicks or search queries in the generative AI report?</strong></p>
+<p class="fa">A. Since December 1, 2026, the generative AI reports for Google Search and Discover have shown clicks and average CTR. Google does not show individual queries for AI Overviews or AI Mode. Search Console Insights is gradually rolling out groups of similar queries to a subset of properties.</p>
 </div>
 </div>
 
 <h2 id="sec7">Summary</h2>
 
-<p>Search Console's generative AI performance report is the first tool that makes your site's exposure in AI Overviews and AI Mode visible. The lack of click data is a real constraint, but simply knowing which pages AI cites is enough to inform content prioritization.</p>
+<p>Use the generative AI reports to check where your site appeared and which links people clicked. Search Console Insights adds query groups for Google Search as the feature rolls out. Neither report shows what people did after the click.</p>
 
 <p>The opt-out setting has also been available to all websites worldwide since August 31, 2026, so it's worth deciding your stance as an e-commerce site. The deciding factor is how much your revenue depends on people actually visiting your site.</p>
 
