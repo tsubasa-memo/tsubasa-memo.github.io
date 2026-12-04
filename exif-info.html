@@ -52,7 +52,7 @@ gtag('config', 'G-YYBFXHXMM6');
       "name": "SNSに写真を投稿するとExif情報はどうなりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "主要なSNS（X（旧Twitter）、Instagram、Facebook、LINE）は投稿時にExif情報を自動で削除します。そのため、これらのSNSに投稿した写真からExif情報が漏れることは基本的にありません。ただし、WordPressで作ったブログや個人サイトなどExifを自動削除しないサービスもあるため、アップロード先の仕様を事前に確認しておくのが安心です。"
+        "text": "サービスと共有方法によって異なります。2026年12月に確認したX公式ヘルプは、写真の閲覧者にはExifを提供しないと説明していました。LINEの通常写真・オリジナル画質・ファイル送信などの経路別結果は未検証です。位置情報を渡したくない場合は、送るコピーのGPS情報を事前に削除し、撮影日時も別に確認してください。"
       }
     },
     {
@@ -108,7 +108,7 @@ gtag('config', 'G-YYBFXHXMM6');
       "name": "LINEで送られてきた写真のExif情報は復元できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "受け取った写真からは復元できません。LINEは送信時に位置情報などのExifを削除するため、受け取った画像ファイルにはその情報が残っていません。撮影日時や撮影場所が必要な場合は、送ってくれた人の端末にある元の写真で確認してもらってください。"
+        "text": "受け取ったファイルに撮影日時やGPSが残っていれば確認できます。削除済みの項目は、そのファイルだけから元の値を復元できません。必要な情報がない場合は、送信者の端末にある元の写真で確認してもらってください。LINEの送信方法すべてで同じ項目が削除されるとは断定できません。"
       }
     },
     {
@@ -124,7 +124,7 @@ gtag('config', 'G-YYBFXHXMM6');
       "name": "メールで写真を送るとExif情報はどうなりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "メールで写真を添付して送信した場合、基本的にExif情報はそのまま残ります。メールの相手が写真のプロパティを確認すれば、位置情報を含むExif情報が閲覧できる状態です。気になる場合は送信前にExifを削除してから添付してください。"
+        "text": "写真の元ファイルを添付する場合は、GPSや撮影日時を削除したとは判断せず、添付するファイル自体を確認します。Googleフォトの位置情報共有設定は、ダウンロード後のメール添付には適用されません。渡したくない情報は共有用コピーから削除してください。"
       }
     }
   ]
@@ -262,8 +262,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </div>
 
 <p>こんにちは、ツバサです。</p>
-<p>スマホで撮った写真をSNSにアップするとき、「位置情報がバレるから危険」って聞いたことありませんか？ 僕も最初はよく意味がわかっていなかったんですが、調べてみると写真には<a class="glossary-inline" href="/glossary/exif.html">Exif（イグジフ）</a>情報という見えないデータが埋め込まれていて、そこに撮影場所のGPS座標が入っていることがあるんです。</p>
-<p>ただ、結論から言うと、X（旧Twitter）やInstagramなどの主要SNSは投稿時にExif情報を自動で削除してくれるので、ふだんのSNS利用ではそこまで心配する必要はありません。一方で、個人ブログやクラウドストレージ経由の共有など、Exifが残るケースもあるので、仕組みだけは知っておいたほうがいいです。</p>
+<p>スマホで撮った写真には、撮影日時やカメラ設定などの<a class="glossary-inline" href="/glossary/exif.html">Exif（イグジフ）</a>情報が記録されます。カメラの位置情報設定によっては、撮影場所のGPS座標も含まれます。</p>
+<p>写真の位置情報を相手に渡したくない場合は、共有するコピーのGPS情報を確認してから送ります。SNSの投稿、トークへの写真送信、ファイル添付では扱いが異なります。GPSだけを外しても、撮影日時などの情報まで削除できたとは限りません。</p>
 <p>位置情報を消す前に、写真ファイルのGPS情報と、Googleフォトが推定した撮影場所を区別してください。AndroidのGoogleフォトではカメラが記録したGPS情報は削除できないため、<a href="#sec5">端末別の削除方法</a>で共有するファイルの確認まで行います。</p>
 <p>というわけで、Exif情報の基礎知識と削除方法を備忘録としてまとめておきます。</p>
 <p class="lang-switch">🇬🇧 <a href="exif-info-en.html" hreflang="en">Read this article in English</a></p>
@@ -273,11 +273,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <ol>
 <li><a href="#sec1">Exif情報とは何か</a></li>
 <li><a href="#sec2">Exif情報が残っていると何が危ないのか</a></li>
-<li><a href="#sec3">主要SNS・サービスのExif削除対応状況</a></li>
+<li><a href="#sec3">写真の共有方法とExifの扱い</a></li>
 <li><a href="#sec4">Exif情報の確認方法</a></li>
 <li><a href="#sec5">Exif情報の削除方法</a></li>
 <li><a href="#sec6">そもそも位置情報を記録しない設定にする</a></li>
-<li><a href="#sec7">LINEのKeepメモで位置情報を手軽に消す裏技</a></li>
+<li><a href="#sec7">LINEで共有・受信した写真の確認</a></li>
 <li><a href="#sec8">EC業務でExifを意識すべきケース</a></li>
 <li><a href="#sec9">FAQ</a></li>
 <li><a href="#sec10">まとめ｜Exif位置情報の確認と削除</a></li>
@@ -308,23 +308,25 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <p><strong>子どもの安全への影響</strong>：子どもの写真に自宅や学校の位置情報が残っていると、生活範囲が第三者に知られるリスクがあります。</p>
 <p><strong>不在を推測される</strong>：旅行先の写真をリアルタイムで投稿すると「今、自宅にいない」ことがわかります。</p>
 </div>
-<p>ただし、繰り返しになりますが、主要SNSではExif情報が自動で削除されるため、普段のSNS利用でこれらのリスクが現実化するケースはかなり限定的です。気をつけるべきは「Exifが残る場所に写真をアップする場合」です。</p>
-<h2 id="sec3">主要SNS・サービスのExif削除対応状況</h2>
-<p>主要なSNSやブログサービスが、写真のアップロード時にExifを削除してくれるかどうかをまとめました。</p>
-<table class="spec-table">
-<tr><th>サービス</th><th>Exif自動削除</th><th>備考</th></tr>
-<tr><td>X（旧Twitter）</td><td>削除される</td><td>投稿時にすべてのExifが自動削除される</td></tr>
-<tr><td>Instagram</td><td>削除される</td><td>投稿時にすべてのExifが自動削除される</td></tr>
-<tr><td>Facebook</td><td>削除される</td><td>ダウンロードされた写真にはExifが残らない</td></tr>
-<tr><td>LINE</td><td>削除される</td><td>トークで送信した写真のExifは自動削除される</td></tr>
-<tr><td>WordPress</td><td>残る</td><td>標準ではExifが残る。プラグインで削除可能</td></tr>
-<tr><td>はてなブログ</td><td>一部削除</td><td>GPS情報は削除されるが他のExifは残る</td></tr>
-<tr><td>Googleフォト</td><td>残る（共有時注意）</td><td>リンク共有時にExifが残る場合がある</td></tr>
-</table>
-<div class="point-box">
-<p class="box-title">ポイント</p>
-<p>X、Instagram、Facebook、LINEのいわゆる「4大SNS」はすべてExif自動削除に対応しています。個人ブログ（WordPress等）やクラウドストレージ経由での写真共有が要注意です。</p>
-</div>
+<p>ExifのGPS情報と、SNSの投稿に自分で付ける場所のタグは別です。写真ファイルの位置情報を外した場合も、投稿する文章や場所のタグに公開したくない情報が含まれていないかを確認します。</p>
+<h2 id="sec3">写真の共有方法とExifの扱い</h2>
+<p>2026年12月4日に確認した公式資料を、共有する経路ごとに整理しました。GPSと撮影日時は別の項目です。表の「未検証」は、その経路で送信・保存したファイルを実機で確認していないことを示します。</p>
+<div class="table-wrap"><table class="spec-table" aria-label="写真の共有経路別のGPSと撮影日時の扱い">
+<thead><tr><th>共有方法</th><th>GPS位置情報</th><th>撮影日時など</th><th>確認する点</th></tr></thead><tbody>
+<tr><td>Xへの写真投稿</td><td>公式ヘルプは写真の閲覧者にExifを提供しないと説明</td><td>Exifに含まれる撮影日時も同じ説明の対象</td><td>Xは処理のためExifを一時保持。自分で付ける投稿の場所タグは別</td></tr>
+<tr><td>iPhone「写真」から位置情報をオフにして共有</td><td>共有する写真から位置情報を除外できる</td><td>GPSをオフにするだけでは、撮影日時なども削除される保証はない</td><td>共有オプションの「位置情報」と、保存したコピーの情報を確認</td></tr>
+<tr><td>AirDropで「すべての写真データ」を共有</td><td>元ファイルのメタデータを含める共有方法</td><td>編集履歴・メタデータを含む</td><td>元の撮影情報を渡す必要があるかを送信前に判断</td></tr>
+<tr><td>Googleフォトの共有アルバム・リンク</td><td>撮影場所の共有設定による。推定場所とカメラのGPSを区別</td><td>場所の共有設定は撮影日時の削除設定ではない。保存ファイルは未検証</td><td>共有先ごとの位置情報設定を確認</td></tr>
+<tr><td>Googleフォトからダウンロードしてメール添付</td><td>カメラが記録したGPSはGoogleフォト上の編集では削除できない</td><td>元ファイルの情報を別途確認。今回の実送信は未検証</td><td>添付するファイル自体から不要な情報を削除</td></tr>
+<tr><td>LINEの通常写真送信・オリジナル画質・Keepメモ</td><td>経路ごとの削除結果は未検証</td><td>経路ごとの削除結果は未検証</td><td>LINEの保存案内だけではExif全項目の削除を保証できない</td></tr>
+<tr><td>LINEのファイル送信・その他の元ファイル共有</td><td>削除されたとは判断せず、送信するファイルを確認</td><td>撮影日時も個別に確認。経路ごとの実送信は未検証</td><td>写真送信とファイル送信を同じ条件で扱わない</td></tr>
+<tr><td>Instagram・Facebookへの投稿、ブログへの画像アップロード</td><td>今回の経路別の保存結果は未検証</td><td>今回の経路別の保存結果は未検証</td><td>サービス名だけで全Exifが消えると決めず、公開するコピーを確認</td></tr>
+</tbody></table></div>
+<p>Xは「閲覧者にはExifを提供しない」と説明していますが、サービス運営者が写真処理のために情報を扱うこととは別です。写真ファイルのGPSを消すことと、サービスへの位置情報の提供を止めることも分けて考えます。</p>
+<a class="cite-card" href="https://help.x.com/en/using-x/posting-gifs-and-pictures" target="_blank" rel="noopener noreferrer"><span class="cite-ico ext">X</span><span class="cite-body"><span class="cite-title">How to post photos or GIFs on X</span><span class="cite-url">help.x.com</span></span></a>
+<a class="cite-card" href="https://support.apple.com/en-ie/guide/personal-safety/ips0d7a5df82/web" target="_blank" rel="noopener noreferrer"><span class="cite-ico ext">A</span><span class="cite-body"><span class="cite-title">Manage location metadata in Photos</span><span class="cite-url">support.apple.com</span></span></a>
+<a class="cite-card" href="https://support.apple.com/en-ie/guide/iphone/iphf28f17237/ios" target="_blank" rel="noopener noreferrer"><span class="cite-ico ext">A</span><span class="cite-body"><span class="cite-title">Share photos and videos on iPhone</span><span class="cite-url">support.apple.com</span></span></a>
+<a class="cite-card" href="https://support.google.com/photos/answer/6153599?hl=ja&amp;co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener noreferrer"><span class="cite-ico ext">G</span><span class="cite-body"><span class="cite-title">写真の撮影場所の情報を確認、編集する</span><span class="cite-url">support.google.com</span></span></a>
 <h2 id="sec4">Exif情報の確認方法</h2>
 <p>まず、自分の写真にどんなExif情報が入っているかを確認する方法です。</p>
 <h3>iPhoneの場合</h3>
@@ -341,11 +343,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <p>方法は2つあります。</p>
 <p><strong>方法1：写真アプリから位置情報を削除する（iOS 15以降）</strong></p>
 <p>写真アプリで画像を開いて上にスワイプし、情報パネルの地図の下にある「調整」をタップ。位置情報を「位置情報なし」に変更すれば削除できます。</p>
-<p><strong>方法2：共有時にExifを除外する</strong></p>
+<p><strong>方法2：共有時に位置情報を除外する</strong></p>
 <p>写真を共有（シェア）するとき、共有シートの上部にある「オプション」をタップすると、「位置情報」のオン・オフを切り替えられます。オフにして共有すれば、位置情報なしの画像が送られます。</p>
 <h3>Androidでの削除方法</h3>
 <p>Googleフォトで削除できるのは、推定された撮影場所や手動で追加した撮影場所です。<strong>カメラが記録したGPS位置情報はGoogleフォトでは削除できません。</strong>撮影場所を非表示にする共有設定と、元ファイルのExif削除は別です。</p>
-<p>Googleフォトで撮影場所を編集しても、ダウンロードした写真をメールなどで共有すると元の撮影場所が表示される場合があります。元ファイルのGPS情報を消すには、Exifを編集・削除できるツールでコピーを作り、共有するファイルの位置情報が消えたことを確認してください。<a href="https://support.google.com/photos/answer/6153599?hl=ja&amp;co=GENIE.Platform%3DAndroid" rel="noopener" target="_blank">Googleフォト公式ヘルプ</a>でも、撮影場所の種類と共有方法による違いを確認できます。</p>
+<p>カメラがGPSを記録した写真では、Googleフォトで撮影場所を編集しても、ダウンロードしてメールなどで共有すると元の撮影場所が表示されることがあります。共有用のコピーでGPS情報を削除し、保存したファイルを開いて確認してください。Googleフォトの共有設定と、元ファイルを添付する場合の条件は、上の公式ヘルプで区別されています。</p>
 <p>Exif全体を削除したい場合は、「Exif消しゴム」や「Photo Exif Editor」などの無料アプリを使うと簡単です。</p>
 <h3>Windows PCでの削除方法</h3>
 <p>画像ファイルを右クリック →「プロパティ」→「詳細」タブ →画面下部の「プロパティや個人情報を削除」をクリック。「可能なすべてのプロパティを削除してコピーを作成」を選ぶと、Exifを削除したコピーが生成されます。複数ファイルをまとめて選択して一括削除もできます。</p>
@@ -364,12 +366,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <h4>オフにするデメリットも知っておく</h4>
 <p>位置情報をオフにすると、写真アプリでの「地図から写真を探す」機能が使えなくなります。旅行の記録を残したい場合などは、撮影時はオンにしておいて、公開前に位置情報を削除するという使い分けもアリです。</p>
 </div>
-<h2 id="sec7">LINEのKeepメモで位置情報を手軽に消す裏技</h2>
-<p>ちなみに、iPhoneでもAndroidでも使える簡単な方法として、LINEのKeepメモを経由する方法があります。</p>
-<p>LINEのKeepメモに写真を送信すると、LINEが自動でExif情報を削除してくれます。その写真をKeepメモからダウンロードし直せば、Exifなしの画像が手に入ります。アプリのインストールも不要で手軽ですが、LINEを経由するため画像が圧縮されて画質が下がる点には注意してください。</p>
-<h3>LINEで送られてきた写真のExifは復元できる？</h3>
-<p>逆に「LINEで受け取った写真から撮影場所や撮影日を知りたい」という場面もあると思います。これは、受け取った写真からは復元できません。LINEが送信時に外した情報は、受け取った画像ファイルの中にもう残っていないので、アプリやソフトを使っても取り出せないんです。</p>
-<p>どうしても必要なら、送ってくれた人の端末に残っている元の写真で確かめてもらうのが確実です。元のデータごと受け取りたいときは、メール添付のようにExifが残る方法で送ってもらうこともできます。ただ、その場合は位置情報も一緒に渡るので、送る側が納得したうえでお願いしてください。</p>
+<h2 id="sec7">LINEで共有・受信した写真の確認</h2>
+<p>LINEでは写真・動画とファイルを別の種類として扱います。Keepメモへの転送もできますが、それだけでGPSや撮影日時がすべて削除されたとは判断できません。通常の写真、オリジナル画質、ファイル送信を使った場合の削除結果は、この記事では実機未検証です。</p>
+<p>位置情報を消す目的なら、Keepメモを削除ツールとして使うより、先に共有用コピーのGPS情報を削除します。撮影日時も渡したくない場合は、GPSと別に確認してください。</p>
+<h3>受け取った写真の撮影場所・撮影日時を確認する</h3>
+<p>受信した写真を保存して、写真アプリやパソコンの詳細情報を開きます。情報が残っていれば確認できます。削除されている項目は、その受信ファイルだけから元の値を復元することはできません。</p>
+<p>撮影日時や場所が必要な場合は、送ってくれた人の元写真で確認してもらいます。元ファイルを送ってもらう場合は、GPSも含めて何を共有するかを送信者と確認してください。</p><a class="cite-card" href="https://help.line.me/line/smartphone?contentId=20008461&amp;lang=ja" target="_blank" rel="noopener noreferrer"><span class="cite-ico ext">L</span><span class="cite-body"><span class="cite-title">トークルームの写真⋅動画などを編集／確認するには？</span><span class="cite-url">help.line.me</span></span></a>
 <h2 id="sec8">EC業務でExifを意識すべきケース</h2>
 <p>ECサイトに商品画像をアップする場合、Exif情報がそのまま残っていると、使用しているカメラ機種や撮影場所（オフィスや倉庫の住所）が第三者に見えてしまう可能性があります。会社のセキュリティポリシーによっては、商品画像のExif削除が求められるケースもあります。</p>
 <p>WordPressで自社ECやブログを運営している場合は、「EWWW Image Optimizer」などのプラグインを入れておくと、画像アップロード時にExifを自動で削除してくれるので便利です。</p>
@@ -382,8 +384,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </div>
 <div class="faq-item">
 <p class="fq"><strong>Q. SNSに写真を投稿するとExif情報はどうなりますか？</strong></p>
-<p class="fa">A. 主要なSNS（X（旧Twitter）、Instagram、Facebook、LINE）は投稿時にExif情報を自動で削除します。そのため、これらのSNSに投稿した写真からExif情報が漏れることは基本的にありません。ただし、WordPressで作ったブログや個人サイトなどExifを自動削除しないサービスもあるため、アップロード先の仕様を事前に確認しておくのが安心です。
-</p>
+<p class="fa">A. サービスと共有方法によって異なります。2026年12月に確認したX公式ヘルプは、写真の閲覧者にはExifを提供しないと説明していました。LINEの通常写真・オリジナル画質・ファイル送信などの経路別結果は未検証です。位置情報を渡したくない場合は、送るコピーのGPS情報を事前に削除し、撮影日時も別に確認してください。</p>
 </div>
 <div class="faq-item">
 <p class="fq"><strong>Q. iPhoneでExif情報（位置情報）を削除するにはどうすればいいですか？</strong></p>
@@ -417,8 +418,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </div>
 <div class="faq-item">
 <p class="fq"><strong>Q. LINEで送られてきた写真のExif情報は復元できますか？</strong></p>
-<p class="fa">A. 受け取った写真からは復元できません。LINEは送信時に位置情報などのExifを削除するため、受け取った画像ファイルにはその情報が残っていません。撮影日時や撮影場所が必要な場合は、送ってくれた人の端末にある元の写真で確認してもらってください。
-</p>
+<p class="fa">A. 受け取ったファイルに撮影日時やGPSが残っていれば確認できます。削除済みの項目は、そのファイルだけから元の値を復元できません。必要な情報がない場合は、送信者の端末にある元の写真で確認してもらってください。LINEの送信方法すべてで同じ項目が削除されるとは断定できません。</p>
 </div>
 <div class="faq-item">
 <p class="fq"><strong>Q. RAWファイルにもExif情報はありますか？</strong></p>
@@ -427,14 +427,13 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </div>
 <div class="faq-item">
 <p class="fq"><strong>Q. メールで写真を送るとExif情報はどうなりますか？</strong></p>
-<p class="fa">A. メールで写真を添付して送信した場合、基本的にExif情報はそのまま残ります。メールの相手が写真のプロパティを確認すれば、位置情報を含むExif情報が閲覧できる状態です。気になる場合は送信前にExifを削除してから添付してください。
-</p>
+<p class="fa">A. 写真の元ファイルを添付する場合は、GPSや撮影日時を削除したとは判断せず、添付するファイル自体を確認します。Googleフォトの位置情報共有設定は、ダウンロード後のメール添付には適用されません。渡したくない情報は共有用コピーから削除してください。</p>
 </div>
 </div>
 <h2 id="sec10">まとめ｜Exif位置情報の確認と削除</h2>
 <p>Exif情報は写真の撮影データを自動で記録してくれる便利な仕組みですが、GPS位置情報が含まれる場合はプライバシーリスクになり得ます。</p>
-<p>ただ、X・Instagram・Facebook・LINEなどの主要SNSは投稿時にExifを自動削除してくれるので、日常のSNS利用ではそこまで神経質になる必要はありません。</p>
-<p>注意が必要なのは、個人ブログ（WordPress等）やメール添付、クラウドストレージでの共有など、Exifが削除されずに残るケースです。こうした場面では、デバイスの標準機能やアプリを使って事前にExifを削除しておくか、そもそもカメラの位置情報記録をオフにしておくと安心です。</p>
+<p>確認する対象は、実際に相手に渡す写真ファイルです。写真投稿・トーク・ファイル添付・元ファイル共有を区別し、GPSと撮影日時をそれぞれ確認します。</p>
+<p>元写真は保管し、共有用のコピーで不要な情報を削除しておけば、元の撮影記録を残せます。今後の写真にGPSを記録したくない場合は、カメラの位置情報設定をオフにします。</p>
 
 <div class="related">
 <h2 class="related-title" id="sec11">関連する記事</h2>

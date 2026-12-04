@@ -57,7 +57,7 @@ gtag('config', 'G-YYBFXHXMM6');
     {
       "@type": "Question",
       "name": "CopilotのAI引用数（Citations）を増やすにはどう対策すればいいですか？",
-      "acceptedAnswer": { "@type": "Answer", "text": "定義や解説を含む構造化されたコンテンツが引用されやすい傾向があります。僕のサイトでは、公開時（2026年6月10日）の集計で、用語集（「リサイズとは」「レタッチとは」など）がCitations全体の68%を占めていました。h2の冒頭に結論や定義文を置くこと、FAQを充実させること、JSON-LDで構造化データを実装することが有効と考えられます。" }
+      "acceptedAnswer": { "@type": "Answer", "text": "まずBing Webmaster Toolsで、引用されたページと検索語を分けて確認します。この記事の初回集計にあった「68%」はクエリの件数から求めた値で、用語集ページの割合を示すものではありません。改善の前後を比べるときは集計期間をそろえ、引用先ページの内容が検索語の疑問に答えているかを点検してください。" }
     },
     {
       "@type": "Question",
@@ -360,7 +360,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <li>「instagram フィード投稿サイズ」→ 31 Citations</li>
 </ul>
 
-<p>上位2つはどちらも用語集の記事で、合計602件。全体878件の68%を占めている。用語集のような定義・解説型のコンテンツは、AIが回答を生成するときに「グラウンディング（事実の裏付け）」として引用しやすい傾向がある。注目すべき点として、英語のクエリ（「top image recoloring services」17件、「best photo recoloring apps」17件）でも日本語のサイトが引用されていた。</p>
+<p>上位2クエリの記録は合計602件だった。ただし、当時「全体878件」と記した値は集計期間を再確認できていないため、下の月次集計との増減比較には使えない。また、クエリ名と引用先ページは別の情報であり、この2クエリの合計を「用語集ページの割合」とすることもできない。英語のクエリ（「top image recoloring services」17件、「best photo recoloring apps」17件）による引用も当時の記録に含まれていた。</p>
 
 <p>Googleサーチコンソールは2026年6月の提供開始時は表示回数が中心だったが、12月1日にGoogle検索とDiscoverの生成AIレポートにクリック数と平均クリック率を追加した。Search Console Insightsでは、AI OverviewsやAI Modeの似た検索語をまとめて段階的に表示する。個別の検索語は公開しない（出典：<a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" rel="noopener" target="_blank">Google Search Central、2026年12月1日</a>）。 Bingが数えるAI回答での引用回数と、Googleが数える表示回数やクリック数は別の指標だ。詳しくは<a href="/gsc-ai-report.html">サーチコンソールの生成AIレポート</a>を参照してほしい。</p>
 
@@ -368,7 +368,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <h2 id="sec5b">【2026年6月18日追記】登録から3か月、Copilot AI引用は15倍に増えていた</h2>
 
-<p>この記事を公開した6月10日の時点では、AI引用数の累計は878件だった。その後もデータを追い続けて、3か月分のBing AIパフォーマンスデータが揃ったので追記する。</p>
+<p>以下は6月18日に追記した月次集計で、3月後半から6月15日までの引用数をまとめたものだ。公開時の878件は開始日・終了日を再確認できていないため、「登録以来の累計」とは扱わず、この表とは分けて読む。</p>
 
 <h3>Copilot AI引用の月次推移</h3>
 
@@ -412,13 +412,13 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </table>
 </div>
 
-<p>公開時には「用語集がCitations全体の68%を占めていた」と書いた。3か月後のデータでは構成が変わっている。用語集（glossaryディレクトリの記事）は12ページで全体の21.6%。残りの78.4%は通常記事だ。instagram-image-size.htmlが477件で2位、exif-info.htmlが415件で3位に入っている。</p>
+<p>このページ別集計では、用語集（glossaryディレクトリの記事）は12ページで全体の21.6%、残りの78.4%は通常記事だった。instagram-image-size.htmlが477件で2位、exif-info.htmlが415件で3位に入っている。公開時の「68%」はクエリの件数から算出した値で、ページ別集計とは比較できない。</p>
 
-<p>用語集が引用の「入口」になって、そこからサイト全体の記事がCopilotの参照先として認識されていった流れだと考えている。用語集だけ書いていれば引用されるわけではなく、比較表・手順解説・実測データなど、記事の種類が多いほどAIが回答ソースとして使える場面が増える。</p>
+<p>用語集に加えて、画像サイズの一覧やExifの操作手順などの通常記事も引用されていた。ただし、この記録だけで記事の種類を増やしたことが引用増加の原因だとは判断できない。クエリ別とページ別の集計を分け、同じ期間で確認する必要がある。</p>
 
-<h3>引用クエリの変化と「リサイズとは」の検索→AI引用シフト</h3>
+<h3>「リサイズとは」の通常検索表示とAI引用の違い</h3>
 
-<p>引用クエリの上位も変化している。</p>
+<p>追記時の引用クエリの上位は次のとおりだ。</p>
 
 <div class="table-wrap">
 <table class="spec-table">
@@ -435,9 +435,9 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </table>
 </div>
 
-<p>「リサイズとは」のBing通常検索インプレッションは427件から32件に激減していた。一方でCopilot AI引用は427件から642件に増えている。従来はBingの検索結果ページに表示されてクリックされていた流入が、CopilotのAI回答の中に引用として取り込まれる形に移行している。「Bingからの検索トラフィックが減った」と思っていても、その減少分がAI引用に回っている可能性がある。Bing Webmaster ToolsのAIパフォーマンスを見なければ、このシフトには気づけない。</p>
+<p>当時の記録には「リサイズとは」の通常検索表示が427件から32件、AI引用が427件から642件とある。ただし、比較した各期間と元の画面を再確認できていないため、増減率の根拠には使えない。通常検索の表示回数とAI回答での引用回数は別の指標であり、この2つの数値から検索流入がAI引用へ移ったとは判断できない。傾向を比較するときは、開始日・終了日と対象クエリをそろえ、それぞれの指標として確認したい。</p>
 
-<p>英語クエリからの引用も拡大した。「best photo recoloring apps」が30件（Citation Share 21.58%）、「top image recoloring services」が21件（Citation Share 65.62%）。日本語で書いたサイトが、英語の質問に対してCopilotの回答ソースとして使われている。英語専用ページ（photo-colorize-apps-en.htmlとimage-file-formats-en.html）も合計22件の引用を受けていた。</p>
+<p>追記時にも英語クエリからの引用が記録されていた。「best photo recoloring apps」が30件（Citation Share 21.58%）、「top image recoloring services」が21件（Citation Share 65.62%）。日本語で書いたサイトが、英語の質問に対してCopilotの回答ソースとして使われている。英語専用ページ（photo-colorize-apps-en.htmlとimage-file-formats-en.html）も合計22件の引用を受けていた。</p>
 
 <h3>GoogleとBingのクリック数比較も変わった</h3>
 
@@ -523,9 +523,7 @@ A. サーチコンソールは、検索結果の何ページ目であっても�
 
 <div class="faq-item">
 <p class="fq"><strong>Q. CopilotのAI引用数（Citations）を増やすにはどう対策すればいいですか？</strong></p>
-<p class="fa">
-A. 定義や解説を含む構造化されたコンテンツが引用されやすい傾向があります。僕のサイトでは、公開時（2026年6月10日）の集計で、用語集（「リサイズとは」「レタッチとは」など）がCitations全体の68%を占めていました。h2の冒頭に結論や定義文を置くこと、FAQを充実させること、JSON-LDで構造化データを実装することが有効と考えられます。
-</p>
+<p class="fa">A. まずBing Webmaster Toolsで、引用されたページと検索語を分けて確認します。この記事の初回集計にあった「68%」はクエリの件数から求めた値で、用語集ページの割合を示すものではありません。改善の前後を比べるときは集計期間をそろえ、引用先ページの内容が検索語の疑問に答えているかを点検してください。</p>
 </div>
 
 <div class="faq-item">

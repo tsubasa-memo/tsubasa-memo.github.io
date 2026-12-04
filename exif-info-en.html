@@ -54,7 +54,7 @@ gtag('config', 'G-YYBFXHXMM6');
       "name": "Do social media platforms remove EXIF data from uploaded photos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most major social media platforms — including X (formerly Twitter), Instagram, and Facebook — strip EXIF data from the publicly viewable copy of your photos. However, the platforms themselves may retain the original metadata on their servers. Email attachments, cloud storage links, and some messaging apps like Telegram do not strip EXIF data, meaning the recipient can see your GPS coordinates and device information."
+        "text": "The answer depends on the service and sharing route. In official documentation checked in December 2026, X said EXIF is not available to people viewing a posted photo, while X temporarily retains it for processing. This article has not tested every photo, high-quality, or file-sharing mode of other services. Remove unwanted GPS data from the copy before sharing, and check capture-date fields separately."
       }
     },
     {
@@ -78,7 +78,7 @@ gtag('config', 'G-YYBFXHXMM6');
       "name": "Does WhatsApp remove EXIF data from photos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on how you send the photo. When you use the regular photo mode (camera icon), WhatsApp strips most EXIF data including GPS. However, if you send a photo as a 'Document,' all metadata is preserved — GPS coordinates, device model, timestamps, everything. Always use the regular photo mode if privacy matters."
+        "text": "This article has not tested the received files for each WhatsApp photo, high-quality, and document-sharing mode. It therefore does not guarantee that choosing a photo mode removes GPS or the capture date. Remove unwanted metadata from a copy before sending, and keep the original if you need the shooting information."
       }
     },
     {
@@ -222,11 +222,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <span>May 2026</span><span>Updated: October 2, 2026</span>
 </div>
 
-<p>Every photo you take with a smartphone carries invisible data — your GPS coordinates, device model, and the exact time the shutter fired. This metadata, called EXIF, rides along silently inside the image file. Most people never see it, but anyone who receives the original file can extract it in seconds.</p>
+<p>Smartphone photos can contain EXIF metadata such as the capture time, camera model, and exposure settings. GPS coordinates may also be recorded when the camera has permission to use location information.</p>
 
-<p>The good news: major social media platforms like X and Instagram strip this data when you upload. The bad news: email, cloud sharing links, and some messaging apps do not. If you have ever emailed a photo taken at home, the recipient could have pinpointed your street address from the embedded GPS coordinates.</p>
+<p>To avoid sharing a location, check the copy you are about to send and remove its GPS metadata. Photo posts, ordinary photo messages, file attachments, and original-file sharing are different routes. Removing GPS does not establish that the capture date and other metadata were removed too.</p>
 
-<p>This guide covers what EXIF data contains, which services strip it automatically, and how to check and remove it yourself on every major platform.</p>
+<p>Check the sharing route below, then use the device-specific instructions to inspect the file you intend to share.</p>
 
 <p class="lang-switch">🇯🇵 <a href="exif-info.html">この記事の日本語版はこちら（Japanese version）</a></p>
 
@@ -235,11 +235,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <ol>
 <li><a href="#sec1">What Is EXIF Data?</a></li>
 <li><a href="#sec2">Why EXIF Data Is a Privacy Risk</a></li>
-<li><a href="#sec3">Which Platforms Strip EXIF Data</a></li>
+<li><a href="#sec3">Sharing Methods and EXIF Metadata</a></li>
 <li><a href="#sec4">How to Check EXIF Data on Your Photos</a></li>
 <li><a href="#sec5">How to Remove EXIF Data</a></li>
 <li><a href="#sec6">How to Stop Recording Location Data</a></li>
-<li><a href="#sec7">The WhatsApp Trap Most People Miss</a></li>
+<li><a href="#sec7">Checking Photos Shared Through Messaging Apps</a></li>
 <li><a href="#sec8">FAQ</a></li>
 <li><a href="#sec9">Summary</a></li>
 </ol>
@@ -262,7 +262,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <tr><td>Software</td><td>Name of the editing app used, if any</td></tr>
 </table>
 
-<p>For photographers, EXIF is genuinely useful — it lets you look back at exposure settings and figure out what worked. The problem is GPS coordinates. When your phone's location services are on, every photo records the exact latitude and longitude of where it was taken. A photo taken at home contains your home address. A photo taken at your child's school contains the school's address.</p>
+<p>EXIF helps you review camera settings after a shoot. Location metadata needs separate attention: if the camera records GPS coordinates, someone who receives that information can identify the shooting location. Whether GPS is recorded depends on camera permissions and settings.</p>
 
 <h2 id="sec2">Why EXIF Data Is a Privacy Risk</h2>
 
@@ -278,30 +278,23 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <p>In 2012, Vice magazine accidentally revealed the location of John McAfee (the antivirus founder, who was on the run in Guatemala) because a reporter's iPhone embedded GPS coordinates in a published photo. This is not a theoretical risk — it has caused real consequences for journalists, activists, and ordinary people.</p>
 
-<h2 id="sec3">Which Platforms Strip EXIF Data</h2>
-
-<p>Not all services handle EXIF the same way. Some strip it automatically; others pass it through untouched. Here is the current status of major platforms:</p>
-
-<div class="table-wrap">
-<table class="spec-table">
-<tr><th>Platform / Service</th><th>Strips EXIF for Viewers?</th><th>Notes</th></tr>
-<tr><td>X (Twitter)</td><td>Yes</td><td>Stripped on upload. Platform may retain data internally during processing.</td></tr>
-<tr><td>Instagram</td><td>Yes</td><td>Stripped on upload. Photos are also recompressed.</td></tr>
-<tr><td>Facebook</td><td>Yes</td><td>Stripped from the public copy. Facebook retains the original metadata.</td></tr>
-<tr><td>Reddit</td><td>Yes</td><td>Stripped on upload when using Reddit's image hosting.</td></tr>
-<tr><td>Discord</td><td>Yes</td><td>Stripped on upload.</td></tr>
-<tr><td>Signal</td><td>Yes</td><td>Strips all metadata. Does not retain it on servers. The gold standard for privacy.</td></tr>
-<tr><td>WhatsApp (photo mode)</td><td>Yes</td><td>Regular photo sharing strips GPS. But see the "Document mode" warning below.</td></tr>
-<tr><td>WhatsApp (document mode)</td><td><strong>No</strong></td><td>Sending a photo as a document preserves 100% of metadata. Major privacy trap.</td></tr>
-<tr><td>Telegram</td><td><strong>No</strong></td><td>Does not strip metadata by default. Recipients see your GPS coordinates.</td></tr>
-<tr><td>iMessage</td><td><strong>No</strong></td><td>Does not strip EXIF. Recipients get the original file with all metadata.</td></tr>
-<tr><td>Email attachments</td><td><strong>No</strong></td><td>Email does not modify attachments. All EXIF data is preserved.</td></tr>
-<tr><td>Cloud storage links</td><td><strong>No</strong></td><td>Google Drive, Dropbox, OneDrive — shared links serve the original file.</td></tr>
-</table>
-</div>
-
-<p>The pattern is clear: social media platforms strip EXIF from the public-facing copy (though they may retain it internally). Private messaging and file sharing generally do not strip anything. If you are sending photos through email, Telegram, iMessage, or cloud storage, you need to remove EXIF yourself before sharing.</p>
-
+<h2 id="sec3">Sharing Methods and EXIF Metadata</h2>
+<p>The following distinctions come from official documentation checked on December 4, 2026. GPS and capture date are separate metadata fields. "Not tested" means this article does not claim a device test of the downloaded or received file.</p>
+<div class="table-wrap"><table class="spec-table" aria-label="GPS and capture-date handling by photo sharing method">
+<thead><tr><th>Sharing method</th><th>GPS location</th><th>Capture date and other metadata</th><th>What to check</th></tr></thead><tbody>
+<tr><td>Photo posted on X</td><td>X says EXIF is not available to people viewing the photo</td><td>The statement covers the EXIF record, including its capture-date field</td><td>X temporarily retains EXIF for processing. A location attached to the post is separate</td></tr>
+<tr><td>iPhone Photos with location sharing turned off</td><td>Location metadata can be excluded from the shared copy</td><td>This control does not establish that all other metadata is removed</td><td>Review the shared copy if you also need to remove the capture date</td></tr>
+<tr><td>AirDrop with All Photos Data</td><td>A route for sharing the original file and its metadata</td><td>Includes metadata and edit history</td><td>Decide whether the recipient needs the original information</td></tr>
+<tr><td>Google Photos shared album or link</td><td>Depends on location-sharing settings and the source of the location</td><td>A location-sharing setting is not a capture-date removal control; downloaded files were not tested</td><td>Check settings for that share, and distinguish camera GPS from estimated locations</td></tr>
+<tr><td>Download from Google Photos, then attach to email</td><td>If the camera recorded GPS, Google Photos location edits do not remove it from the downloaded original</td><td>Inspect the attachment separately; actual transmission was not tested here</td><td>Remove unwanted metadata from the copy before attaching it</td></tr>
+<tr><td>LINE or WhatsApp as a normal photo, high-quality photo, or file/document</td><td>Each route's received file was not tested</td><td>Each route's received file was not tested</td><td>Do not treat photo sending and file sending as the same operation</td></tr>
+<tr><td>Instagram, Facebook, Reddit, Discord, Signal, or Telegram</td><td>Not tested by route in this article</td><td>Not tested by route in this article</td><td>Do not infer complete EXIF removal from the service name</td></tr>
+</tbody></table></div>
+<p>X's statement concerns what viewers can access; it does not mean that X never processes EXIF. For Google Photos, hiding a location in a share and removing GPS from a downloaded original are different operations.</p>
+<a class="cite-card" href="https://help.x.com/en/using-x/posting-gifs-and-pictures" target="_blank" rel="noopener noreferrer"><span class="cite-ico ext">X</span><span class="cite-body"><span class="cite-title">How to post photos or GIFs on X</span><span class="cite-url">help.x.com</span></span></a>
+<a class="cite-card" href="https://support.apple.com/en-ie/guide/personal-safety/ips0d7a5df82/web" target="_blank" rel="noopener noreferrer"><span class="cite-ico ext">A</span><span class="cite-body"><span class="cite-title">Manage location metadata in Photos</span><span class="cite-url">support.apple.com</span></span></a>
+<a class="cite-card" href="https://support.apple.com/en-ie/guide/iphone/iphf28f17237/ios" target="_blank" rel="noopener noreferrer"><span class="cite-ico ext">A</span><span class="cite-body"><span class="cite-title">Share photos and videos on iPhone</span><span class="cite-url">support.apple.com</span></span></a>
+<a class="cite-card" href="https://support.google.com/photos/answer/6153599?hl=en&amp;co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener noreferrer"><span class="cite-ico ext">G</span><span class="cite-body"><span class="cite-title">Understand, find &amp; edit your photos&#x27; locations</span><span class="cite-url">support.google.com</span></span></a>
 <h2 id="sec4">How to Check EXIF Data on Your Photos</h2>
 
 <h3>iPhone</h3>
@@ -356,18 +349,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <p>Keep in mind that disabling location recording also means you lose the ability to search photos by location in your gallery. If you find location-based search useful, a better approach is to leave GPS recording on but strip the data before sharing.</p>
 
-<h2 id="sec7">The WhatsApp Trap Most People Miss</h2>
-
-<p>WhatsApp has three ways to send a photo, and each handles metadata differently. This is one of the least understood privacy pitfalls in everyday messaging.</p>
-
-<p><strong>Photo mode</strong> (tap the camera icon, pick a photo, send): WhatsApp strips most EXIF data including GPS. This is safe.</p>
-
-<p><strong>Document mode</strong> (tap the attachment icon, select "Document," choose a photo): WhatsApp sends the file completely untouched. All metadata is preserved — GPS coordinates, camera model, timestamps, software version, everything. People use document mode to avoid compression and send higher-quality images, not realizing they are also sending their exact location.</p>
-
-<p><strong>Best quality mode</strong> (available in some versions): Testing shows GPS data is preserved in a significant portion of cases. It is not reliable for privacy.</p>
-
-<p>If you care about privacy, always send photos as regular photos in WhatsApp, never as documents. Or better yet, strip the metadata before sending through any channel.</p>
-
+<h2 id="sec7">Checking Photos Shared Through Messaging Apps</h2>
+<p>A normal photo message, a high-quality photo option, and a file or document attachment are different routes. This article has not tested the GPS and capture-date fields of received files for each LINE or WhatsApp mode, so it does not guarantee that any of those modes removes all EXIF.</p>
+<p>Remove unwanted metadata from a separate copy before sending. Keep the original if you need its shooting information later. After saving a received photo, inspect the file to see which fields remain. A field that was removed cannot be recovered from that received file alone.</p>
+<p>If the capture date or location is needed, ask the sender to check their original. Agree which information to share before requesting the original file.</p>
 <h2 id="sec8">FAQ</h2>
 
 <div class="faq-section">
@@ -379,7 +364,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <div class="faq-item">
 <p class="fq"><strong>Q. Do social media platforms remove EXIF data from uploaded photos?</strong></p>
-<p class="fa">A. Most major social media platforms — including X (formerly Twitter), Instagram, and Facebook — strip EXIF data from the publicly viewable copy of your photos. However, the platforms themselves may retain the original metadata on their servers. Email attachments, cloud storage links, and some messaging apps like Telegram do not strip EXIF data, meaning the recipient can see your GPS coordinates and device information.</p>
+<p class="fa">A. The answer depends on the service and sharing route. In official documentation checked in December 2026, X said EXIF is not available to people viewing a posted photo, while X temporarily retains it for processing. This article has not tested every photo, high-quality, or file-sharing mode of other services. Remove unwanted GPS data from the copy before sharing, and check capture-date fields separately.</p>
 </div>
 
 <div class="faq-item">
@@ -394,7 +379,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <div class="faq-item">
 <p class="fq"><strong>Q. Does WhatsApp remove EXIF data from photos?</strong></p>
-<p class="fa">A. It depends on how you send the photo. When you use the regular photo mode (camera icon), WhatsApp strips most EXIF data including GPS. However, if you send a photo as a 'Document,' all metadata is preserved — GPS coordinates, device model, timestamps, everything. Always use the regular photo mode if privacy matters.</p>
+<p class="fa">A. This article has not tested the received files for each WhatsApp photo, high-quality, and document-sharing mode. It therefore does not guarantee that choosing a photo mode removes GPS or the capture date. Remove unwanted metadata from a copy before sending, and keep the original if you need the shooting information.</p>
 </div>
 
 <div class="faq-item">
@@ -411,9 +396,9 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <h2 id="sec9">Summary</h2>
 
-<p>EXIF data is useful for organizing your own photos but becomes a privacy risk the moment you share them. The key points to remember: social media platforms strip EXIF for public viewers (but keep it internally); email, cloud sharing, Telegram, and iMessage do not strip anything; and WhatsApp's document mode is a hidden privacy trap that preserves all metadata.</p>
+<p>Inspect the file you will actually share. A social post, a photo message, and an original-file attachment need separate checks. Removing location data does not establish that the capture date and every other metadata field were removed.</p>
 
-<p>The simplest habit that covers most cases: before sharing a photo outside of social media, open the share options on your phone and make sure location data is toggled off. For anything more sensitive, use a dedicated EXIF removal tool or command-line ExifTool to strip everything.</p>
+<p>Keep the original and create a separate copy for sharing. Remove the information you do not want to disclose, then inspect that saved copy. If you do not want GPS recorded in future photos, disable the camera's location permission.</p>
 
 <!-- Related Articles -->
 <div class="related">
