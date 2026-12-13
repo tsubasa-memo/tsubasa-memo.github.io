@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYBFXHXMM6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YYBFXHXMM6');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6503265021738697"
+     crossorigin="anonymous"></script>
+<title>白黒写真のAIカラー化で元の色は戻る？カラー写真を白黒にして3種類で検証｜ツバサのメモ帳</title>
+<meta name="description" content="白黒写真をAIでカラー化すると元の色はどこまで戻るのか。街並み、花と花瓶、服と車の3種類のカラー写真をモノクロにしてからAIで再カラー化し、元の写真と細かく比較。色が変わった箇所や全体のくすみ、AI自身の色誤認まで検証しました。">
+<meta name="keywords" content="白黒写真 カラー化 AI,白黒写真 カラー化 元の色,モノクロ写真 カラー化,AI カラー化 検証,Nano Banana カラー化,GPT Image カラー化">
+<meta property="og:title" content="白黒写真のAIカラー化で元の色は戻る？カラー写真を白黒にして3種類で検証">
+<meta property="og:description" content="白黒写真をAIでカラー化すると元の色はどこまで戻るのか。街並み、花と花瓶、服と車の3種類のカラー写真をモノクロにしてからAIで再カラー化し、元の写真と細かく比較。色が変わった箇所や全体のくすみ、AI自身の色誤認まで検証しました。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://tsubasa-memo.github.io/ai-colorize-original-color.html">
+<meta property="og:site_name" content="ツバサのメモ帳">
+<meta property="og:image" content="https://tsubasa-memo.github.io/og/ai-colorize-original-color.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="白黒写真のAIカラー化で元の色は戻る？カラー写真を白黒にして3種類で検証">
+<meta name="twitter:description" content="白黒写真をAIでカラー化すると元の色はどこまで戻るのか。街並み、花と花瓶、服と車の3種類のカラー写真をモノクロにしてからAIで再カラー化し、元の写真と細かく比較。色が変わった箇所や全体のくすみ、AI自身の色誤認まで検証しました。">
+<meta name="twitter:image" content="https://tsubasa-memo.github.io/og/ai-colorize-original-color.webp">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tsubasa-memo.github.io/ai-colorize-original-color.html">
+<link rel="alternate" hreflang="ja-JP" href="https://tsubasa-memo.github.io/ai-colorize-original-color.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "今回のテストでは、AIで元の色を再現できましたか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "一部は元に近い系統の色になりましたが、3種類とも写真全体の配色は元どおりになりませんでした。服と車の写真では、セーターの襟の赤は元に近く、パンツの赤はカーキ色になり、写真全体もくすんだ色合いに変わりました。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AIは白黒写真の濃淡を見て色を決めるのですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "研究で発表された方法では、濃淡のほかに、写っているものの形や質感、周りの風景も手がかりにします。同じ明るさの部分でも、空か建物の壁かによって、違う色がつくことがあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "白黒写真の濃淡から元の服の色は分かりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "白黒写真だけでは、服の色を一つに特定できません。今回のテストでは、パンツの柄は白黒でも見分けられましたが、元の赤は再現できませんでした。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "空や木の葉なら、元の色に戻せますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "空や木の葉も、元の写真と違う色になることがあります。今回の街並みの写真でも、GPT Imageでカラー化した画像は、元の写真より空が青く、木の緑も鮮やかになりました。研究者が学会誌に書いた記事では、紅葉した木々に緑色がついた例も紹介されています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AIで色をつけた2枚で色が一致すれば、元の色を再現できたと判断できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2枚の色が一致しても、元の被写体の色と同じとは限りません。今回の街並みの写真では、右端のガラス張りビルの左隣にある小さな建物の外壁が、カラー化した2枚ではどちらも灰色になりましたが、元のカラー写真では鮮やかなオレンジ色でした。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AIがつけた色のうち、一部分だけ直せますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Photoshopのカラー化機能のように、自動で色をつけたあとで、直したい場所と使いたい色を指定できる機能があります。記憶や資料から色が分かる部分があれば、その箇所だけ部分的に直せます。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "白黒写真のAIカラー化で元の色は戻る？カラー写真を白黒にして3種類で検証",
+  "description": "白黒写真をAIでカラー化すると元の色はどこまで戻るのか。街並み、花と花瓶、服と車の3種類のカラー写真をモノクロにしてからAIで再カラー化し、元の写真と細かく比較。色が変わった箇所や全体のくすみ、AI自身の色誤認まで検証しました。",
+  "url": "https://tsubasa-memo.github.io/ai-colorize-original-color.html",
+  "image": "https://tsubasa-memo.github.io/og/ai-colorize-original-color.webp",
+  "author": {
+    "@type": "Person",
+    "name": "ツバサ",
+    "url": "https://tsubasa-memo.github.io/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ツバサのメモ帳",
+    "url": "https://tsubasa-memo.github.io/"
+  },
+  "datePublished": "2026-12-13T00:00:00+09:00",
+  "dateModified": "2026-12-13T00:00:00+09:00",
+  "inLanguage": "ja",
+  "articleSection": "AI",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tsubasa-memo.github.io/ai-colorize-original-color.html"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://tsubasa-memo.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI",
+      "item": "https://tsubasa-memo.github.io/archive.html#ai"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "白黒写真のAIカラー化で元の色は戻る？"
+    }
+  ]
+}
+</script>
+<style>
+.photo-grid{display:grid;gap:12px;margin:20px 0 24px}
+.photo-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.photo-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.photo-grid figure{margin:0;background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.photo-grid img{display:block;width:100%;height:auto}
+.photo-grid figcaption{padding:8px 10px;font-size:12px;font-weight:700;color:var(--text-sub);text-align:center;border-top:1px solid var(--border)}
+@media (max-width:640px){
+  .photo-grid.cols-2,.photo-grid.cols-3{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="/search.css">
+<script src="/search.js" defer></script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "x6p7vk8ifs");
+</script>
+</head>
+<body>
+
+<header class="mobile-header">
+<div class="mobile-header-inner">
+<a href="/" class="site-name">ツバサのメモ帳</a>
+<nav class="site-nav">
+<a href="/archive.html">記事一覧</a>
+<a href="/glossary/">用語集</a>
+</nav>
+</div>
+</header>
+
+<div class="page-layout">
+
+<aside class="left-sidebar">
+<div class="sidebar-block">
+<div class="sb-profile">
+<div class="avatar"><img src="/icons/tsubasa.png" alt="ツバサ" width="80" height="80"></div>
+<div class="sb-site-name">ツバサのメモ帳</div>
+</div>
+</div>
+<div class="sidebar-block">
+<ul class="sb-nav">
+<li><a href="/">ホーム</a></li>
+<li><a href="/archive.html">記事一覧</a></li>
+<li><a href="/glossary/">用語集</a></li>
+<li><a href="/about.html">運営者情報</a></li>
+<li><a href="/privacy-policy.html">プライバシーポリシー</a></li>
+</ul>
+</div>
+<div class="sidebar-block">
+<p class="sb-label">カテゴリ</p>
+<ul class="sb-categories">
+<li><a href="/archive.html#camera"><span class="cat-dot" style="background:#8bc4a0"></span>カメラ</a></li>
+<li><a href="/archive.html#retouch"><span class="cat-dot" style="background:#c4b5e0"></span>レタッチ・画像加工</a></li>
+<li><a href="/archive.html#photo"><span class="cat-dot" style="background:#a8c8e8"></span>写真・撮影</a></li>
+<li><a href="/archive.html#ec"><span class="cat-dot" style="background:#a8d8b9"></span>EC・実務</a></li>
+<li><a href="/archive.html#ai"><span class="cat-dot" style="background:#e8dfa8"></span>AI</a></li>
+<li><a href="/archive.html#seo"><span class="cat-dot" style="background:#88b8d8"></span>SEO・LLMO</a></li>
+<li><a href="/archive.html#web"><span class="cat-dot" style="background:#e8a8b8"></span>Webサイト運営</a></li>
+<li><a href="/archive.html#career"><span class="cat-dot" style="background:#e0b8a0"></span>副業・キャリア</a></li>
+</ul>
+</div>
+</aside>
+
+<main class="center-content">
+<nav class="breadcrumb" style="padding:0 0 12px;border:none;background:none;max-width:none;margin:0">
+<a href="index.html">ホーム</a> &gt; <a href="archive.html#ai">AI</a> &gt; 白黒写真のAIカラー化で元の色は戻る？
+</nav>
+
+<div class="article-hero">
+<img src="/thumbs/ai-colorize-original-color.webp" alt="白黒写真のAIカラー化で元の色は戻る？カラー写真を白黒にして3種類で検証" width="640" height="360" loading="eager">
+</div>
+<span class="article-tag">AI</span>
+<h1 class="article-title">白黒写真のAIカラー化で元の色は戻る？カラー写真を白黒にして3種類で検証</h1>
+<div class="article-meta-line">
+<span>公開: 2026年12月13日</span>
+<span>更新: 2026年12月13日</span>
+</div>
+
+<p>こんにちは、ツバサです。</p>
+<p>AIを使うと、白黒写真に自動で色をつけられます。ただ、その色が元の被写体の色と同じかどうかは、カラー化した写真だけを見ても分かりません。</p>
+<p>そこで、元の色が分かっている3種類の写真（街並み、花と花瓶、服と車）を用意し、いったんモノクロにしてからAIでカラー化して元の写真と細かく見比べました。</p>
+<p>結果は3種類とも元の配色には戻らず、写真全体がくすんだり、被写体そのものが別の色になったりしました。さらに検証の過程では、カラー写真そのものを見せてもAIが色や全体のくすみを正しく捉えられないことも分かりました。</p>
+
+<div class="point-box">
+<p><strong>この記事でわかること</strong></p>
+<ul>
+<li>白黒写真をAIでカラー化しても元の被写体の色には戻らず、全体的にくすんで自然な色ですらない仕上がりになることがあります。</li>
+<li>同じAIでも被写体や場面によってくすんだり鮮やかになったり、仕上がりが変わるガチャ要素があります。</li>
+<li>白黒写真の明暗だけでは元の色を特定できないため、AIは写っているものからもっともらしい色を推定しているだけです。</li>
+<li>AIはカラー写真を見せても色を正しく捉えられないことがあり、この記事を下書きさせたChatGPTも、校正をしたClaudeとGeminiも花瓶の色や全体のくすみを見落としました。</li>
+<li>元の色に近づけたい場合は、AI任せにせず、記憶や資料をもとに人の目で仕上がりを確認しながらPhotoshopなどで部分的に色を指定し直す必要があります。</li>
+</ul>
+</div>
+
+<div class="toc">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">元の色をどこまで再現できるか？　カラー写真を一旦モノクロにしてから再カラー化してみた</a></li>
+<li><a href="#sec2">街並みの写真で比べたオレンジ色の外壁とバス・車の色</a></li>
+<li><a href="#sec3">花と花瓶の黄色やオレンジが白に変わった例</a></li>
+<li><a href="#sec4">赤いパンツと黄色い車の配色の変化</a></li>
+<li><a href="#sec5">AIでカラー化しても元の色に戻らない理由</a></li>
+<li><a href="#sec6">そもそもAIはカラー写真の色を正しく捉えていない</a></li>
+<li><a href="#sec7">AIがつけた色を記憶や資料をもとに手直しする方法</a></li>
+<li><a href="#sec8">FAQ</a></li>
+</ol>
+</div>
+
+<h2 id="sec1">元の色をどこまで再現できるか？　カラー写真を一旦モノクロにしてから再カラー化してみた</h2>
+<p>3種類の写真には、いずれも同じ手順で色をつけ直しました。</p>
+<ol>
+<li>比較の基準として、元のカラー写真を残しておきます。</li>
+<li>その写真をモノクロに変換します。</li>
+<li>モノクロにした写真をAIでカラー化します。</li>
+<li>元のカラー写真と見比べて、AIがつけた色が元の色にどれくらい近いかを確かめます。</li>
+</ol>
+<p>カラー化した写真だけを見ても、元の被写体が何色だったかは分かりません。たとえば、もともと赤かったパンツに赤がついたかどうかは、元のカラー写真と並べないと確認できません。そこで、写真全体の印象だけで判断せず、建物の外壁、バスや車、花、服などの色を一つずつ元の写真と照らし合わせました。</p>
+<p>街並みの写真はNano BananaとGPT Imageの2枚、花と花瓶はGPT Image、服と車はNano Bananaでカラー化した結果を載せています。</p>
+
+<h2 id="sec2">街並みの写真で比べたオレンジ色の外壁とバス・車の色</h2>
+<div class="photo-grid cols-2">
+<figure>
+<img src="images/ai-colorize-street-original.webp" alt="雲の多い空の下、左の街路樹は濃い緑色で、右端のガラス張りビルの左隣にオレンジ色の外壁の小さな建物があり、手前を緑色のバスが走っています。" width="1200" height="800" loading="lazy" decoding="async">
+<figcaption>元のカラー写真</figcaption>
+</figure>
+<figure>
+<img src="images/ai-colorize-street-bw.webp" alt="手前にバスが走り、道路の左に街路樹、右端のガラス張りビルの左隣に小さな建物が写っています。" width="1200" height="800" loading="lazy" decoding="async">
+<figcaption>モノクロにした写真</figcaption>
+</figure>
+</div>
+<p>注目したいのは、道路の右側にある小さな建物と手前のバス、さらに周囲の車や看板です。右端にある大きなガラス張りビルのすぐ左隣に2階建てほどの小さな建物があり、外壁は鮮やかなオレンジ色です。手前を走る緑色のバスも、前面の下部（向かって左寄り）にオレンジ色の縦ラインが2本入っており、側面の屋根ぎわには虹色のラインがあります。そのほか、左車線には赤い配達用バイクと青い乗用車、バスのすぐ後ろにはオレンジ系の軽自動車、道路右側には赤い縦長の看板と青い看板が写っています。</p>
+<p>街並みの白黒写真をAIでカラー化した結果が、次の2枚です。</p>
+<div class="photo-grid cols-2">
+<figure>
+<img src="images/ai-colorize-street-nano.webp" alt="空に薄い青みがあり、街路樹は濃い緑色で、右端のガラス張りビルの左隣にある小さな建物の外壁は灰色です。" width="1200" height="799" loading="lazy" decoding="async">
+<figcaption>Nano Bananaでカラー化した結果</figcaption>
+</figure>
+<figure>
+<img src="images/ai-colorize-street-gpt.webp" alt="青空と明るい緑の街路樹が目立ち、右端のガラス張りビルの左隣にある小さな建物の外壁は灰色です。" width="1200" height="800" loading="lazy" decoding="async">
+<figcaption>GPT Imageでカラー化した結果</figcaption>
+</figure>
+</div>
+<p>左のNano Bananaでカラー化した画像では、バスの前面は緑色で、向かって左寄りに入った2本のオレンジ色の縦ラインも元に近い色がつきました。ただし、バス側面の上部にあった虹色のラインは茶色一色に変わっています。一方で、右端のガラス張りビルの左隣にある小さな建物のオレンジ色の外壁は灰色になりました。右のGPT Imageでカラー化した画像でも、同じ小さな建物の外壁が灰色になっています。こちらのバスは車体が元より明るい黄緑色になり、前面のオレンジ色の縦ラインも消えて緑一色です。</p>
+<p>カラー化した2枚だけを並べると、右端のガラス張りビルの左隣にある小さな建物の外壁はどちらも灰色で、周りのビルになじんでいます。2枚の色がそろっているので正しそうに見えますが、元のカラー写真では鮮やかなオレンジ色でした。さらに他の被写体を見ると、左車線の赤いバイクと青い乗用車は2枚とも黒や濃い灰色に、バスのすぐ後ろのオレンジ系の軽自動車は銀色や白っぽい車に変わっています。道路右側の赤い縦長の看板はNano Bananaでは緑、GPT Imageでは青になり、小さな建物の上にある青い看板はNano Bananaでは白っぽい色、GPT Imageでは赤になるなど、同じ写真でもAIによってまったく違う色がつきました。</p>
+<p>空と街路樹の仕上がりも2枚で大きく違います。元のカラー写真では、空の大半を白っぽい雲が覆い、左の街路樹は濃い緑色です。Nano Bananaでは曇り空に近い色味と濃い緑が残りましたが、GPT Imageでは空の青みが強く、街路樹も明るい黄緑寄りの鮮やかな緑になり、晴れの日で日差しまで強くなったように見えます。</p>
+
+<h2 id="sec3">花と花瓶の黄色やオレンジが白に変わった例</h2>
+<div class="photo-grid cols-3">
+<figure>
+<img src="images/ai-colorize-flowers-original.webp" alt="鮮やかな黄色の丸い花が3輪と左にハート形の黄色い花があり、オレンジ色の地に赤系の模様が入った花瓶に生けてあります。" width="667" height="1000" loading="lazy" decoding="async">
+<figcaption>元のカラー写真</figcaption>
+</figure>
+<figure>
+<img src="images/ai-colorize-flowers-bw.webp" alt="丸い花3輪と左のハート形の花が、周りの葉より明るく写っています。" width="667" height="1000" loading="lazy" decoding="async">
+<figcaption>モノクロにした写真</figcaption>
+</figure>
+<figure>
+<img src="images/ai-colorize-flowers-gpt.webp" alt="丸い花とハート形の花はクリーム色に近い白で、花瓶は白っぽい地に青灰色の模様です。全体がくすんだ色合いになっています。" width="667" height="1000" loading="lazy" decoding="async">
+<figcaption>GPT Imageでカラー化した結果</figcaption>
+</figure>
+</div>
+<p>元の写真で目立つのは、鮮やかな黄色の丸い花3輪と、左側のハート形の黄色い花です。モノクロにすると、どれも周りの葉より明るく、白に近い色に見えます。</p>
+<p>GPT Imageでカラー化すると、この4輪はいずれもクリーム色に近い白になりました。右側と花瓶の左下に広がっていた鮮やかな黄緑色の房は、白から薄ピンクがかった小花に変わっています。右下の細長い赤オレンジの花は緑色の葉に変わり、中央から右上にかけて散っていた濃い赤い小花の枝も茶色や暗い緑になって赤みが消えました。</p>
+<p>花瓶にも大きな違いがありました。元の写真はオレンジ色の地に赤系の模様ですが、カラー化した画像は白っぽい地に青灰色の模様に変わっています。</p>
+<p>左側に縦に3輪並んだ白とピンクの大きな花も、元の色そのままには戻っていません。上下の2輪は彩度の低いくすんだピンクになり、真ん中の1輪はピンクではなくくすんだオレンジベージュに変わりました。上に向かって伸びた細長いオレンジ色の花にはオレンジ系がついたものの、元よりくすんだ色合いです。</p>
+<p>元の写真は、青みがかった灰色の背景に、黄色い花とオレンジ色の花瓶、赤やピンクの花、鮮やかな黄緑色の房が映えるにぎやかな配色です。カラー化した画像は、白い花と白っぽい花瓶が中心になっただけでなく、背景まで茶色寄りの灰色に変わり、写真全体の彩度が下がってくすんだ色合いになりました。元の写真にあった鮮やかな黄色や赤、オレンジは戻っていません。</p>
+
+<h2 id="sec4">赤いパンツと黄色い車の配色の変化</h2>
+<div class="photo-grid cols-3">
+<figure>
+<img src="images/ai-colorize-fashion-original.webp" alt="横縞のセーターと赤いパンツを着た人のすぐ後ろに、黄色い車が写っています。" width="667" height="1000" loading="lazy" decoding="async">
+<figcaption>元のカラー写真</figcaption>
+</figure>
+<figure>
+<img src="images/ai-colorize-fashion-bw.webp" alt="セーターの横縞とパンツの柄が濃淡で見分けられ、後ろの車は明るく写っています。" width="667" height="1000" loading="lazy" decoding="async">
+<figcaption>モノクロにした写真</figcaption>
+</figure>
+<figure>
+<img src="images/ai-colorize-fashion-nano.webp" alt="セーターに赤や白の横縞があり、パンツはカーキ色、すぐ後ろの車は白です。" width="666" height="1000" loading="lazy" decoding="async">
+<figcaption>Nano Bananaでカラー化した結果</figcaption>
+</figure>
+</div>
+<p>元の写真のセーターは、赤、オレンジ、黄、緑、青、濃い紺などの横縞です。襟と赤い縞には、パンツとよく似た鮮やかな赤が使われています。すぐ後ろの車は、セーターの黄色の縞と同じような鮮やかな黄色です。</p>
+<p>モノクロにしても、横縞の1本1本や、パンツに入った黒い柄は見分けられます。そこにNano Bananaで色をつけ直すと、セーターの襟と、赤・オレンジ・濃い紺の縞には元に近い系統の色がつきましたが、どれも元より暗くくすんだ色味になっています。</p>
+<p>一方、赤いパンツは緑がかったカーキ色に変わり、すぐ後ろの黄色い車は白くなりました。セーターの黄色の縞はクリーム色に近い白に、緑の縞はくすんだオリーブ色に、青の縞もくすんだ青灰色になっています。右手に持つ花柄のバッグ（元はピンク・赤・緑）や赤い口紅もくすんだ茶色系になり、背景の鮮やかな青いガラス張りビルも暗い灰色（下部の白い壁はベージュ寄り）に変わって、写真全体がくすんだ色合いになりました。</p>
+<p>元の写真で目を引くのは、中央の鮮やかな赤いパンツと、その後ろの黄色い車、背後の青いビルの組み合わせです。カラー化した画像では、その色が失われたうえ写真全体の鮮やかさも大きく下がり、まったく別物のくすんだ雰囲気に変わっています。</p>
+
+<h2 id="sec5">AIでカラー化しても元の色に戻らない理由</h2>
+<p>元の写真では、バス前面の左寄りに入った縦ラインと、右端のガラス張りビルの左隣にある小さな建物の外壁はどちらもオレンジ色で、セーターの襟とパンツはどちらも赤でした。ところがNano Bananaでカラー化すると、バス前面の縦ラインとセーターの襟には元に近い系統の色がついたのに、小さな建物の外壁は灰色、パンツはカーキ色になりました。同じオレンジ色でも、GPT Imageではバス前面の縦ラインごと消えています。</p>
+<p>色の違うものでも、白黒写真にすると同じ濃さの灰色に写ることがあります。今回の黄色い花も、モノクロにすると白に近い明るさで写りました。白黒写真の明暗だけでは、元の色を一つに絞れません。</p>
+<p>そのため、白黒写真を自動でカラー化する研究では、明暗に加えて、写真に何が写っているかを手がかりに色を推定する方法が使われています。ここで紹介するのは研究で発表された方法で、今回使ったAIの中身を説明したものではありません。</p>
+<p>学習に使うのは、今回のテストと同じように、カラー写真と、それをモノクロにした写真の組です。AIに白黒写真から色を予想させて、元のカラー写真と比べます。さまざまな写真でこれを繰り返すと、どんな場面で、どんな形や質感のものに、どの色がつくことが多いかを学習できます。</p>
+<p>飯塚里志さんらが2016年に発表した方法では、写真の小さな部分から読み取る特徴に加えて、写真全体から読み取る特徴も使います。学習のときには、どんな場面の写真かを分類する処理も色と同時に行う仕組みです。最後に、AIが推定した色を、白黒写真にもともとある明暗と組み合わせてカラー写真を作ります。</p>
+<a class="cite-card" href="https://iizuka.cs.tsukuba.ac.jp/projects/colorization/ja/" target="_blank" rel="noopener noreferrer">
+<span class="cite-ico ext">外</span>
+<span class="cite-body">
+<span class="cite-title">ディープネットワークを用いた大域特徴と局所特徴の学習による白黒写真の自動色付け</span>
+<span class="cite-url">iizuka.cs.tsukuba.ac.jp</span>
+</span>
+</a>
+<p>学習に使った写真の色には、偏りもあります。飯塚さんが2022年に日本写真学会誌に書いた記事では、紅葉した木々に緑色がついた例が紹介されています。学習に使った写真に、緑色の木々が多かったためです。</p>
+<a class="cite-card" href="https://www.jstage.jst.go.jp/article/photogrst/85/1/85_21/_pdf#page=3" target="_blank" rel="noopener noreferrer">
+<span class="cite-ico ext">外</span>
+<span class="cite-body">
+<span class="cite-title">深層学習による白黒写真や白黒映像の自動カラー化</span>
+<span class="cite-url">jstage.jst.go.jp</span>
+</span>
+</a>
+<p>同じ2016年に発表された「Colorful Image Colorization」という研究では、画像の各部分について、どの色がどれくらいありそうかを予測します。論文では、りんごは赤、緑、黄色のことが多く、青やオレンジのことはめったにない、という例が挙げられています。そのうえで、この研究の目標は、実際の元の色を必ず取り戻すことではなく、見た人が本物と見間違えるような、もっともらしい色をつけることだと書かれています。</p>
+<a class="cite-card" href="https://richzhang.github.io/colorization/resources/colorful_eccv2016.pdf" target="_blank" rel="noopener noreferrer">
+<span class="cite-ico ext">外</span>
+<span class="cite-body">
+<span class="cite-title">Colorful Image Colorization</span>
+<span class="cite-url">richzhang.github.io</span>
+</span>
+</a>
+<p>今回のテストに使った花の写真も、比較用に元のカラー写真を残していたから違いに気づけましたが、白黒写真だけを見てもそこに黄色い花やオレンジ色の花瓶があったとは分かりません。</p>
+
+<h2 id="sec6">そもそもAIはカラー写真の色を正しく捉えていない</h2>
+<p>白黒写真から元の色を再現できないだけでなく、AIは元のカラー写真を見せても色を正しく見分けられないことがあります。</p>
+<p>この記事の制作中にも、それを示す出来事が二つ起きました。まず、花と花瓶の元写真に写っている花瓶はオレンジ色ですが、下書きを書いたChatGPTは「黄色地」「黄色い花瓶」と記述しました。その原稿と画像を照合して校正したClaudeも、さらに確認したGeminiも、この誤りに気づきませんでした。Geminiにいたっては、引きの画像だけで見て模様を「白とピンク（薄赤）」と誤認し、書き換えまで提案しています。</p>
+<p>実際に元写真のピクセル値から色相（0度が赤、30度がオレンジ、60度が黄）を測ると、上の黄色い丸い花は中央値62.5度でした。一方、花瓶の地色は明るい左側で中央値46.9度、影の右側では中央値39.3度（暗い側では31度台）と、上の黄色い花より約20度もオレンジ側に寄っています。模様の線も赤から朱色（底の線で中央値10.3度、明るい部分で20度前後）でした。</p>
+<p>もう一つ、下書きのChatGPTも、校正したClaudeも、確認したGeminiもそろって見落としていた点があります。カラー化した写真が全体的にくすんだ色合いになっていることです。</p>
+<p>今回のカラー化結果4枚すべてについて、元写真と彩度（色の鮮やかさ、0〜1）をピクセル単位で比べてみると、どの画像でも平均彩度と上位10%の鮮やかさが元より下がっていました。特に服と車の写真では、彩度0.5以上の鮮やかな領域の割合が40.3%から4.1%へ約10分の1に減り、平均彩度も0.485から0.138まで下がっています。花と花瓶でも鮮やかな領域は20.7%から11.2%へほぼ半減し、街並みの2枚でも平均彩度は元写真の0.153からNano Bananaで0.122、GPT Imageで0.139へ下がりました。個別の色が変わっただけでなく、写真全体の鮮やかさが失われていたのに、3つのAIはどれもその点を指摘せず、花と花瓶では「落ち着いた配色」と言い換えるだけで見過ごしていました。</p>
+<p>かといって、AIでカラー化すると必ず一律にくすむわけでもありません。同じGPT Imageを使っても、花と花瓶では元の青灰色の背景まで茶色寄りのくすんだ色合いになった一方、現代の高層ビルやバスが写った街並みでは、空が元の曇り空より鮮やかな青に、街路樹も鮮やかな緑になりました。古いモノクロ写真のように控えめな色調に寄るのか、現代の風景らしく鮮やかに仕上がるのかは、写っている被写体や場面によって変わります。結局のところ、AIが正しい元の色を導き出せるわけではなく、どの色やトーンに仕上がるかにはガチャ要素があります。</p>
+<p>3つのAIがそろって色や鮮やかさを見誤った背景には、AIが画像を処理するときの特徴があります。</p>
+<p>画像認識AIはピクセルのRGB値や色相・彩度の数値をそのまま読んでいるわけではなく、入力画像を内部で縮小・分割して特徴量へ変換し、言語側でそれらしい色名を選びます。花瓶の模様のような細い線は縮小の段階で周囲の白と混ざって薄くなるため、赤や朱色を「薄い赤＝ピンク」と誤認しがちです。さらに、写真全体の鮮やかさやくすみよりも「赤いパンツがカーキ色になった」といった目につく個別の変化に記述が偏りやすい点も、全体のくすみを見落とす原因になります。</p>
+<p>先に読んだ文章への引きずりも大きく影響します。画像を見る前に「黄色地に赤系の模様」という原稿のテキストを読んでいると、画像そのものより文章の言葉に引っ張られ、上の黄色い花との色の差を見落として「黄色地」という前提を疑えなくなります。光が強く当たって明るく見える部分だけで判断すると、本来のオレンジや赤が薄い色に見えやすくなる点も同じです。</p>
+<p>白黒写真のカラー化にはガチャ要素があり、カラー写真の確認でもAIが返す色の説明をそのまま鵜呑みにはできません。色味や鮮やかさが大事な写真では、最後は人の目で仕上がりを確認する必要があります。</p>
+
+<h2 id="sec7">AIがつけた色を記憶や資料をもとに手直しする方法</h2>
+<p>たとえば服と車の写真で、記憶や資料から元の色が分かっている場合に手直しするなら、セーターの襟は赤のままにして、パンツの地色をカーキ色から赤に、後ろの車を白から黄色に変えたいところです。</p>
+<p>Photoshopの白黒写真をカラー化する機能では、自動で色をつけたあとに、使いたい色を選んで写真上の一か所を指定できます。指定した場所の周りにその色がつくので、服や車の色を個別に調整できます。今回のテストでは、この手直しはしていません。</p>
+<a class="cite-card" href="https://helpx.adobe.com/photoshop/desktop/effects-filters/neural-filters/colorize-images-with-neural-filters.html" target="_blank" rel="noopener noreferrer">
+<span class="cite-ico ext">外</span>
+<span class="cite-body">
+<span class="cite-title">Colorize images with Neural Filters</span>
+<span class="cite-url">helpx.adobe.com</span>
+</span>
+</a>
+<p>AIでカラー化した写真だけを見ていては、小さな建物の灰色の外壁や白い花が元の色と違っていることに気づけません。実際の作業で手元にあるのは白黒写真だけなので、本人の記憶や当時の資料といった手がかりがある部分だけ色を指定し直すことはできても、手がかりがない部分は何色だったのかを確かめること自体ができません。</p>
+<p>今回の検証で分かったとおり、AIによるカラー化には限界があり、白黒写真から元の被写体の色をそのまま再現できるわけではありません。別の色がついたり、写真全体がくすんだりするうえ、仕上がりが被写体や場面によって変わるガチャ要素もあります。AIのカラー化は元の色を復元する技術ではなく、写っているものからそれらしい色を推定して塗る処理だと理解したうえで使う必要があります。</p>
+
+<div class="faq-section">
+<h2 id="sec8">FAQ</h2>
+<div class="faq-item">
+<p class="fq"><strong>Q. 今回のテストでは、AIで元の色を再現できましたか？</strong></p>
+<p class="fa">A. 一部は元に近い系統の色になりましたが、3種類とも写真全体の配色は元どおりになりませんでした。服と車の写真では、セーターの襟の赤は元に近く、パンツの赤はカーキ色になり、写真全体もくすんだ色合いに変わりました。</p>
+</div>
+<div class="faq-item">
+<p class="fq"><strong>Q. AIは白黒写真の濃淡を見て色を決めるのですか？</strong></p>
+<p class="fa">A. 研究で発表された方法では、濃淡のほかに、写っているものの形や質感、周りの風景も手がかりにします。同じ明るさの部分でも、空か建物の壁かによって、違う色がつくことがあります。</p>
+</div>
+<div class="faq-item">
+<p class="fq"><strong>Q. 白黒写真の濃淡から元の服の色は分かりますか？</strong></p>
+<p class="fa">A. 白黒写真だけでは、服の色を一つに特定できません。今回のテストでは、パンツの柄は白黒でも見分けられましたが、元の赤は再現できませんでした。</p>
+</div>
+<div class="faq-item">
+<p class="fq"><strong>Q. 空や木の葉なら、元の色に戻せますか？</strong></p>
+<p class="fa">A. 空や木の葉も、元の写真と違う色になることがあります。今回の街並みの写真でも、GPT Imageでカラー化した画像は、元の写真より空が青く、木の緑も鮮やかになりました。研究者が学会誌に書いた記事では、紅葉した木々に緑色がついた例も紹介されています。</p>
+</div>
+<div class="faq-item">
+<p class="fq"><strong>Q. AIで色をつけた2枚で色が一致すれば、元の色を再現できたと判断できますか？</strong></p>
+<p class="fa">A. 2枚の色が一致しても、元の被写体の色と同じとは限りません。今回の街並みの写真では、右端のガラス張りビルの左隣にある小さな建物の外壁が、カラー化した2枚ではどちらも灰色になりましたが、元のカラー写真では鮮やかなオレンジ色でした。</p>
+</div>
+<div class="faq-item">
+<p class="fq"><strong>Q. AIがつけた色のうち、一部分だけ直せますか？</strong></p>
+<p class="fa">A. Photoshopのカラー化機能のように、自動で色をつけたあとで、直したい場所と使いたい色を指定できる機能があります。記憶や資料から色が分かる部分があれば、その箇所だけ部分的に直せます。</p>
+</div>
+</div>
+
+<div class="related">
+<h3>関連する記事</h3>
+<a class="cite-card" href="photo-colorize-apps.html">
+<span class="cite-ico int">ツ</span>
+<span class="cite-body">
+<span class="cite-title">写真の再色付け・カラー化アプリ比較｜Nano Bananaから外注まで</span>
+<span class="cite-url">tsubasa-memo.github.io/photo-colorize-apps.html</span>
+</span>
+</a>
+<a class="cite-card" href="memorial-photo-retouch.html">
+<span class="cite-ico int">ツ</span>
+<span class="cite-body">
+<span class="cite-title">遺影写真のレタッチはどこに頼む？急ぎ・事前準備の依頼先8社比較</span>
+<span class="cite-url">tsubasa-memo.github.io/memorial-photo-retouch.html</span>
+</span>
+</a>
+<a class="cite-card" href="retouch-apps.html">
+<span class="cite-ico int">ツ</span>
+<span class="cite-body">
+<span class="cite-title">スマホのレタッチアプリおすすめ8選｜肌補正・商品・モデル着用写真に</span>
+<span class="cite-url">tsubasa-memo.github.io/retouch-apps.html</span>
+</span>
+</a>
+</div>
+
+<p class="section-label">よく読まれている記事</p>
+<div class="featured-grid">
+<div class="featured-card">
+<a href="retouch-apps.html">
+<div class="featured-thumb">
+<img alt="スマホのレタッチアプリおすすめ8選｜肌補正・商品・モデル着用写真に" loading="lazy" height="160" src="thumbs/retouch-apps.webp" width="280">
+</div>
+<div class="featured-body">
+<span class="badge-pick">PICK</span>
+<h2>スマホのレタッチアプリおすすめ8選｜肌補正・商品・モデル着用写真に</h2>
+<p class="card-desc">Snapseed・Lightroomなど8本を用途別に比較。商品・モデル着用写真の肌、服の色、背景、複数カットを補正する際の選び方を整理。</p>
+<span class="card-tag">レタッチ・画像加工</span>
+</div>
+</a>
+</div>
+<div class="featured-card">
+<a href="retouch-pricing-database.html">
+<div class="featured-thumb">
+<img alt="写真レタッチの料金相場｜外注12社を比較【2026年版】" loading="lazy" height="160" src="thumbs/retouch-pricing-database.webp" width="280">
+</div>
+<div class="featured-body">
+<span class="badge-pick">PICK</span>
+<h2>写真レタッチの料金相場｜外注12社を比較【2026年版】</h2>
+<p class="card-desc">色補正・肌レタッチ・切り抜き・合成など作業内容別の相場と、12社のサービス料金を1ページに集約。外注先を探している方の比較用に。</p>
+<span class="card-tag">レタッチ・画像加工</span>
+</div>
+</a>
+</div>
+<div class="featured-card">
+<a href="photo-backup-comparison.html">
+<div class="featured-thumb">
+<img alt="写真バックアップ3社比較｜Googleフォト・iCloud・Amazon Photos" loading="lazy" height="160" src="thumbs/photo-backup-comparison.webp" width="280">
+</div>
+<div class="featured-body">
+<span class="badge-pick">PICK</span>
+<h2>写真バックアップ3社比較｜Googleフォト・iCloud・Amazon Photos</h2>
+<p class="card-desc">Googleフォト・iCloud・Amazon Photosの無料容量・月額料金・自動バックアップの使い勝手を比較。</p>
+<span class="card-tag">写真・撮影</span>
+</div>
+</a>
+</div>
+<div class="featured-card">
+<a href="what-is-retouch.html">
+<div class="featured-thumb">
+<img alt="レタッチとは？リタッチとの違い・どっちが正しい表記か・加工との使い分け" loading="lazy" height="160" src="thumbs/what-is-retouch.webp" width="280">
+</div>
+<div class="featured-body">
+<span class="badge-pick">PICK</span>
+<h2>レタッチとは？リタッチとの違い・どっちが正しい表記か・加工との使い分け</h2>
+<p class="card-desc">レタッチとリタッチは同じ意味で、表記として一般的なのは「レタッチ」。修正・補正・加工との使い分けも定義から整理した。</p>
+<span class="card-tag">レタッチ・画像加工</span>
+</div>
+</a>
+</div>
+</div>
+
+<div class="author-box">
+<div class="author-icon"><img src="/icons/tsubasa.png" alt="ツバサ" width="64" height="64"></div>
+<div class="author-text">
+<p class="author-name">ツバサ</p>
+<p>このブログは仕事の中で身につけたことの記録です。</p>
+</div>
+</div>
+</main>
+
+<aside class="right-sidebar">
+<div class="sidebar-block">
+<p class="sb-label">検索</p>
+<input type="search" id="site-search-input" class="sb-search-input" placeholder="キーワードで検索" autocomplete="off" aria-label="サイト内検索">
+<div id="site-search-results" hidden></div>
+</div>
+</aside>
+
+</div>
+
+<footer>
+<div class="wrap">
+<div class="footer-links">
+<a href="privacy-policy.html">プライバシーポリシー</a>
+<a href="about.html">運営者情報</a>
+<a href="/sitemap-links.html">全ページ一覧</a>
+</div>
+© 2026 ツバサのメモ帳
+</div>
+</footer>
+
+</body>
+</html>
