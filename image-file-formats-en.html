@@ -53,7 +53,7 @@ gtag('config', 'G-YYBFXHXMM6');
       "name": "What is WebP and is it better than JPEG?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "WebP is a modern format developed by Google that offers both lossy and lossless compression. At the same visual quality, WebP files are typically 25-35% smaller than JPEG. WebP also supports transparency (like PNG) and animation (like GIF). Browser support is now near-universal, making WebP a strong default for web images in 2026."
+        "text": "WebP is a modern format developed by Google that offers both lossy and lossless compression. At the same visual quality, lossy WebP files are typically 25-34% smaller than JPEG. WebP also supports transparency (like PNG) and animation (like GIF). Browser support is now near-universal, making WebP a strong default for web images in 2026."
       }
     },
     {
@@ -85,7 +85,7 @@ gtag('config', 'G-YYBFXHXMM6');
       "name": "How do I convert HEIC photos from iPhone to JPEG?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On iPhone, go to Settings > Camera > Formats and select 'Most Compatible.' This makes the camera save new photos as JPEG instead of HEIC. For existing HEIC files, sharing them via email or AirDrop to a non-Apple device often converts them automatically. On Mac, open in Preview and export as JPEG. On Windows, the HEIF Image Extensions from the Microsoft Store enable native HEIC viewing and conversion."
+        "text": "On iPhone, go to Settings > Camera > Formats and select 'Most Compatible.' This makes the camera save new photos as JPEG instead of HEIC. For existing HEIC files, sharing them via email or AirDrop to a non-Apple device often converts them automatically. On Mac, open in Preview and export as JPEG. On Windows, install the free HEIF Image Extensions from the Microsoft Store. Microsoft says the paid HEVC Video Extensions are also required, even if you only view photos."
       }
     }
   ]
@@ -102,7 +102,7 @@ gtag('config', 'G-YYBFXHXMM6');
   "author": { "@type": "Person", "name": "Tsubasa" },
   "publisher": { "@type": "Organization", "name": "ツバサのメモ帳", "url": "https://tsubasa-memo.github.io/" },
   "datePublished": "2026-05-15",
-  "dateModified": "2026-05-15",
+  "dateModified": "2026-12-21",
   "inLanguage": "en"
 }
 </script>
@@ -197,10 +197,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <h1 class="article-title">JPEG vs PNG vs WebP vs RAW: Image File Formats Explained</h1>
 <div class="article-meta-line">
-<span>May 2026</span>
+<span>May 2026</span><span>Updated: December 21, 2026</span>
 </div>
 
-<p>Choosing the right image format is one of those decisions that seems trivial until you get it wrong — a product photo with compression artifacts, a logo with a white box instead of a transparent background, a page that loads slowly because every image is an uncompressed PNG. This guide covers the six formats you will encounter most often and when to use each one.</p>
+<p>Choosing the right image format is one of those decisions that seems trivial until you get it wrong — a product photo with compression artifacts, a logo with a white box instead of a transparent background, a page that loads slowly because every image is an uncompressed PNG. This guide covers the six formats you will encounter most often, plus AVIF, and when to use each one.</p>
 
 <p class="lang-switch">🇯🇵 <a href="image-file-formats.html">この記事の日本語版はこちら（Japanese version）</a></p>
 
@@ -227,11 +227,14 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <tr><td>JPEG</td><td>Lossy</td><td>No</td><td>No</td><td>Photographs, product photos</td></tr>
 <tr><td>PNG</td><td>Lossless</td><td>Yes</td><td>No</td><td>Logos, icons, screenshots, graphics with text</td></tr>
 <tr><td>WebP</td><td>Both</td><td>Yes</td><td>Yes</td><td>Web images (modern replacement for JPEG/PNG/GIF)</td></tr>
+<tr><td>AVIF</td><td>Both</td><td>Yes</td><td>Yes</td><td>Web images that need to be even smaller than WebP</td></tr>
 <tr><td>GIF</td><td>Lossless (256 colors)</td><td>Yes (binary)</td><td>Yes</td><td>Simple animations, memes</td></tr>
 <tr><td>RAW</td><td>None / lossless</td><td>No</td><td>No</td><td>Photography editing (not for web)</td></tr>
-<tr><td>HEIC</td><td>Lossy</td><td>No</td><td>No</td><td>iPhone photos (storage-efficient alternative to JPEG)</td></tr>
+<tr><td>HEIC</td><td>Both</td><td>Yes</td><td>Yes</td><td>iPhone photos (storage-efficient alternative to JPEG)</td></tr>
 </table>
 </div>
+
+<p>For HEIC, transparency and animation are features of the format itself. An ordinary iPhone photo does not have a transparent background.</p>
 
 <h2 id="sec2">JPEG</h2>
 
@@ -255,13 +258,22 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <h2 id="sec4">WebP</h2>
 
-<p>WebP (developed by Google, 2010) is a modern format that combines the best features of JPEG, PNG, and GIF. It supports lossy compression (like JPEG), lossless compression (like PNG), transparency, and animation — all in one format. At equivalent visual quality, WebP files are typically 25-35% smaller than JPEG and significantly smaller than PNG.</p>
+<p>WebP (developed by Google, 2010) is a modern format that combines the best features of JPEG, PNG, and GIF. It supports lossy compression (like JPEG), lossless compression (like PNG), transparency, and animation — all in one format. At equivalent visual quality, lossy WebP files are typically 25-34% smaller than JPEG, and lossless WebP files are about 26% smaller than PNG.</p>
 
-<p><strong>Strengths:</strong> Smaller files than JPEG at the same quality. Supports transparency and animation. Browser support is now near-universal (Chrome, Firefox, Safari, Edge all support it as of 2024).</p>
+<p><strong>Strengths:</strong> Smaller files than JPEG at the same quality. Supports transparency and animation. Browser support is now near-universal (the current versions of Chrome, Firefox, Safari, and Edge all support it as of December 2026).</p>
 
 <p><strong>Weaknesses:</strong> Some older image editing software does not support it natively. Email clients may not display WebP attachments correctly. Some e-commerce marketplaces still require JPEG or PNG.</p>
 
 <p><strong>When to use:</strong> WebP is the best default for website images in 2026. Use it wherever browser compatibility is not a concern. For maximum compatibility (email, older systems, marketplace listings), keep JPEG or PNG as fallback.</p>
+
+<h3>AVIF vs WebP</h3>
+
+<p>AVIF is a newer web format than WebP. Lossy AVIF files are around 50% smaller than JPEG, and the format supports transparency and animation. Current versions of Chrome, Firefox, Safari, and Edge can display it, but support arrived later than for WebP, so older devices may not. Start with WebP, and consider AVIF when you need even smaller files.</p>
+
+<a class="cite-card" href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" rel="noopener" target="_blank">
+<span class="cite-ico ext">↗</span>
+<span class="cite-body"><span class="cite-title">Image file type and format guide | MDN</span><span class="cite-url">developer.mozilla.org</span></span>
+</a>
 
 <h2 id="sec5">GIF</h2>
 
@@ -281,6 +293,17 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <p><strong>The catch:</strong> Compatibility outside the Apple ecosystem is inconsistent. Windows requires a codec extension to view HEIC files. Many web platforms and e-commerce marketplaces do not accept HEIC uploads. If you share photos frequently or upload to websites, set your iPhone to save as JPEG instead (Settings → Camera → Formats → Most Compatible).</p>
 
+<p>Do not put HEIC files directly on a website, either. Among the major browsers, only Safari displays them, so convert to JPEG or WebP first.</p>
+
+<h3>HEIC vs HEIF</h3>
+
+<p>HEIF is the name of the standard for storing images. HEIC is one type of HEIF file: the type compressed with HEVC (H.265). For iPhone photos, the two names refer to the same thing in practice. Apple calls the format HEIF, and the files end in .heic.</p>
+
+<a class="cite-card" href="https://nokiatech.github.io/heif/technical.html" rel="noopener" target="_blank">
+<span class="cite-ico ext">↗</span>
+<span class="cite-body"><span class="cite-title">HEIF Technical Information | Nokia Technologies</span><span class="cite-url">nokiatech.github.io</span></span>
+</a>
+
 <h2 id="sec8">How to Choose: A Practical Summary</h2>
 
 <table class="spec-table">
@@ -299,11 +322,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <div class="faq-section">
 <div class="faq-item"><p class="fq"><strong>Q. When should I use JPEG vs PNG?</strong></p><p class="fa">A. Use JPEG for photographs and images with complex colors and gradients. JPEG compresses well and produces small files, but does not support transparency. Use PNG when you need transparency (logos, icons, product images on non-white backgrounds), or for screenshots and graphics with sharp edges and text where JPEG compression artifacts would be visible.</p></div>
-<div class="faq-item"><p class="fq"><strong>Q. What is WebP and is it better than JPEG?</strong></p><p class="fa">A. WebP is a modern format developed by Google that offers both lossy and lossless compression. At the same visual quality, WebP files are typically 25-35% smaller than JPEG. WebP also supports transparency (like PNG) and animation (like GIF). Browser support is now near-universal, making WebP a strong default for web images in 2026.</p></div>
+<div class="faq-item"><p class="fq"><strong>Q. What is WebP and is it better than JPEG?</strong></p><p class="fa">A. WebP is a modern format developed by Google that offers both lossy and lossless compression. At the same visual quality, lossy WebP files are typically 25-34% smaller than JPEG. WebP also supports transparency (like PNG) and animation (like GIF). Browser support is now near-universal, making WebP a strong default for web images in 2026.</p></div>
 <div class="faq-item"><p class="fq"><strong>Q. What is the best image format for e-commerce product photos?</strong></p><p class="fa">A. For product photos on white backgrounds, JPEG is the standard — it is universally supported, produces small files, and handles photographs well. If your product images need transparency (for placement on colored or patterned backgrounds), use PNG. For websites where performance matters, consider WebP with JPEG fallback. Amazon, Shopify, and most marketplaces accept JPEG and PNG.</p></div>
 <div class="faq-item"><p class="fq"><strong>Q. When should I use RAW?</strong></p><p class="fa">A. RAW is for photography, not for the web. Shoot in RAW when you plan to edit your photos in software like Lightroom or Capture One and need maximum flexibility for adjusting exposure, white balance, and color. RAW files must be converted to JPEG, PNG, or WebP before uploading to websites or social media.</p></div>
 <div class="faq-item"><p class="fq"><strong>Q. Is GIF still used in 2026?</strong></p><p class="fa">A. GIF is still used for simple animations and memes, but it is technically outdated. GIF supports only 256 colors, no transparency with smooth edges, and produces large files for animations. For animated content, WebP and AVIF offer better quality at smaller sizes. For static images, PNG or WebP are better choices in every scenario.</p></div>
-<div class="faq-item"><p class="fq"><strong>Q. How do I convert HEIC photos from iPhone to JPEG?</strong></p><p class="fa">A. On iPhone, go to Settings &gt; Camera &gt; Formats and select 'Most Compatible.' This makes the camera save new photos as JPEG instead of HEIC. For existing HEIC files, sharing them via email or AirDrop to a non-Apple device often converts them automatically. On Mac, open in Preview and export as JPEG. On Windows, the HEIF Image Extensions from the Microsoft Store enable native HEIC viewing and conversion.</p></div>
+<div class="faq-item"><p class="fq"><strong>Q. How do I convert HEIC photos from iPhone to JPEG?</strong></p><p class="fa">A. On iPhone, go to Settings &gt; Camera &gt; Formats and select 'Most Compatible.' This makes the camera save new photos as JPEG instead of HEIC. For existing HEIC files, sharing them via email or AirDrop to a non-Apple device often converts them automatically. On Mac, open in Preview and export as JPEG. On Windows, install the free HEIF Image Extensions from the Microsoft Store. Microsoft says the paid HEVC Video Extensions are also required, even if you only view photos.</p></div>
 </div>
 
 <!-- Related Articles -->

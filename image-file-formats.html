@@ -84,7 +84,7 @@ gtag('config', 'G-YYBFXHXMM6');
       "name": "iPhoneで撮った写真のHEICファイルをJPEGにするには？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "設定 → カメラ → フォーマット → 「互換性優先」を選ぶと、以降の撮影がJPEGで保存されます。既存のHEICファイルはMacの場合プレビューで書き出し可能、Windowsの場合はオンラインの変換ツールやMicrosoft Storeの「HEIF画像拡張機能」を使います。"
+        "text": "設定 → カメラ → フォーマット → 「互換性優先」を選ぶと、以降の撮影がJPEGで保存されます。既存のHEICファイルはMacの場合プレビューで書き出し可能、WindowsではMicrosoft Storeの「HEIF画像拡張機能」（無料）を入れると表示できます。Microsoftの案内では、写真だけでも「HEVCビデオ拡張機能」（有料）が必要とされています。"
       }
     }
   ]
@@ -109,7 +109,7 @@ gtag('config', 'G-YYBFXHXMM6');
     "url": "https://tsubasa-memo.github.io/"
   },
   "datePublished": "2026-03-28T00:00:00+09:00",
-  "dateModified": "2026-07-03T00:00:00+09:00",
+  "dateModified": "2026-12-21T00:00:00+09:00",
   "inLanguage": "ja"
 }
 </script>
@@ -218,11 +218,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <h1 class="article-title">JPEG・PNG・WebP・RAWの違いと使い分け方｜画像形式の基礎知識</h1>
 <div class="article-meta-line">
 <span>公開: 2026年3月28日</span>
-<span>更新: 2026年7月3日</span>
+<span>更新: 2026年12月21日</span>
 </div>
 
 <p>こんにちは、ツバサです。</p>
-<p>なんとなく選んでいた部分もあったので、改めて各形式の違いを整理しておくことにしました。ECやSNSで使う場面を意識しながらまとめています。</p>
+<p>なんとなく選んでいた部分もあったので、改めて各形式の違いを整理しておくことにしました。ECやSNSで使う場面を意識しながらまとめています。2026年12月21日に、AVIFの説明とHEIC・HEIFの違いを加え、ブラウザの対応状況を更新しました。</p>
 <p class="lang-switch">🇬🇧 <a href="image-file-formats-en.html" hreflang="en">Read this article in English</a></p>
 
 <div class="toc">
@@ -247,11 +247,13 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <tr><td>JPEG</td><td>非可逆圧縮</td><td>×</td><td>×</td><td>写真全般、商品画像</td></tr>
 <tr><td>PNG</td><td>可逆圧縮</td><td>○</td><td>×</td><td>ロゴ、透過が必要な画像</td></tr>
 <tr><td><a class="glossary-inline" href="/glossary/webp.html">WebP</a></td><td>非可逆・可逆両方</td><td>○</td><td>○</td><td>ウェブ最適化画像</td></tr>
+<tr><td><a class="glossary-inline" href="/glossary/avif.html">AVIF</a></td><td>非可逆・可逆両方</td><td>○</td><td>○</td><td>ウェブ用にさらに軽くしたい画像</td></tr>
 <tr><td><a class="glossary-inline" href="/glossary/gif.html">GIF</a></td><td>可逆圧縮</td><td>○（1bit）</td><td>○</td><td>アニメーション、リアクション</td></tr>
 <tr><td>RAW</td><td>非圧縮〜可逆</td><td>—</td><td>×</td><td>カメラの生データ、後処理前提</td></tr>
-<tr><td><a class="glossary-inline" href="/glossary/heif-heic.html">HEIC</a></td><td>非可逆圧縮</td><td>×</td><td>×</td><td>iPhone撮影の標準形式</td></tr>
+<tr><td><a class="glossary-inline" href="/glossary/heif-heic.html">HEIC</a></td><td>非可逆・可逆両方</td><td>○</td><td>○</td><td>iPhone撮影の標準形式</td></tr>
 </table>
 </div>
+<p>HEICの透過とアニメーションは、形式として対応しているという意味です。iPhoneで普通に撮った写真の背景が透明になるわけではありません。</p>
 <h2 id="sec2">JPEG（ジェイペグ）</h2>
 <p>写真に最もよく使われる形式です。「非可逆圧縮」といって、ファイルサイズを小さくする代わりに一部の画像情報を捨てています。圧縮率を上げるほどファイルサイズは小さくなりますが、画質が落ちていきます。</p>
 <p>Webで写真を表示する用途では、品質設定80〜85程度（フォトショップや各ソフトの設定値）でファイルサイズと画質のバランスが取れるとされています。Amazon・楽天市場の商品写真にはJPEGが最も広く使われています。</p>
@@ -272,7 +274,14 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </div>
 <h2 id="sec4">WebP（ウェッピー）</h2>
 <p>Googleが2010年に開発した比較的新しい形式です。JPEGより同画質でファイルサイズを約25〜34%削減できるとされています（<a href="https://developers.google.com/speed/webp" rel="noopener" target="_blank">Google Developers - WebP</a>）。透過もアニメーションも対応しており、「JPEGとPNGの両方を代替できる」形式として注目されています。</p>
-<p>2024年時点でChrome・Firefox・Safari・Edgeのすべてが対応済みで、ウェブサイトの表示速度改善（Core Web Vitals対策）を目的に採用するサイトが増えています。ただし、古いバージョンのソフトウェアで開けない場合があるため、納品ファイルや印刷データとしての利用は注意が必要です。</p>
+<p>2026年12月時点で、Chrome・Firefox・Safari・Edgeの現行版はすべて対応しています。ウェブサイトの表示速度改善（Core Web Vitals対策）を目的に採用するサイトが増えています。ただし、古いバージョンのソフトウェアで開けない場合があるため、納品ファイルや印刷データとしての利用は注意が必要です。</p>
+<h3>AVIFとWebPの違い</h3>
+<p>AVIF（エーブイアイエフ）は、WebPより新しいウェブ用の画像形式です。JPEGと比べてファイルサイズが約50%小さくなるとされ、透過とアニメーションにも対応しています。</p>
+<p>Chrome・Firefox・Safari・Edgeの現行版で表示できますが、WebPより後から対応が進んだため、古い端末では表示されないことがあります。迷ったらWebPを使い、さらに軽くしたいサイトでAVIFを検討する順番が無難です。詳しくは「<a href="/glossary/avif.html">AVIFとは</a>」にまとめています。</p>
+<a class="cite-card" href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" rel="noopener" target="_blank">
+<span class="cite-ico ext">↗</span>
+<span class="cite-body"><span class="cite-title">Image file type and format guide｜MDN（英語）</span><span class="cite-url">developer.mozilla.org</span></span>
+</a>
 <h2 id="sec5">GIF（ジフ）</h2>
 <p>1987年に登場した古い形式で、最大256色しか使えないため写真には向きません。ただし、複数フレームを持つアニメーションに対応しており、「動くスタンプ」的な用途でSNSやSlackで今も広く使われています。</p>
 <p>静止画としては画質が粗く、ファイルサイズも大きくなるため、写真目的での新規採用はほぼありません。</p>
@@ -288,13 +297,25 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <h2 id="sec7">HEIC（ヒーク）</h2>
 <p>iPhoneのカメラが標準で使用する形式（iOS 11以降）です。JPEGより圧縮率が高く、同等の画質でファイルサイズを約半分にできます。ただし、WindowsやAndroidとの互換性に問題が生じることがあります。</p>
 <p>iPhoneで撮った写真をWindowsで開こうとしたら形式が合わず開けなかった、という経験がある方も多いと思います。iPhoneの設定で「互換性優先」にするとJPEGで保存されるため、複数デバイスで使う場合はこちらの設定が無難です。</p>
+<p>ウェブサイトに載せる画像にも、HEICのままでは使いません。主要なブラウザで表示できるのはSafariだけなので、JPEGやWebPに変換してから載せます。</p>
+<h3>HEICとHEIFの違い</h3>
+<p>HEIFは画像を保存する「規格」の名前で、HEICはその規格を使ったファイルの種類の1つです。HEIFの中でも、HEVC（H.265）という方式で圧縮したものがHEICと呼ばれます。</p>
+<p>iPhoneで撮った写真を扱う場面では、どちらも同じ写真の形式を指すと考えて問題ありません。Appleの案内では「HEIF」、ファイル名の末尾では「.heic」と表示されます。変換の手順は「<a href="/glossary/heif-heic.html">HEIF・HEICとは</a>」にまとめています。</p>
+<a class="cite-card" href="https://support.apple.com/ja-jp/116944" rel="noopener" target="_blank">
+<span class="cite-ico ext">↗</span>
+<span class="cite-body"><span class="cite-title">Apple製のデバイスでHEIF/HEVCメディアを扱う｜Apple サポート</span><span class="cite-url">support.apple.com</span></span>
+</a>
+<a class="cite-card" href="https://nokiatech.github.io/heif/technical.html" rel="noopener" target="_blank">
+<span class="cite-ico ext">↗</span>
+<span class="cite-body"><span class="cite-title">HEIF Technical Information｜Nokia Technologies（英語）</span><span class="cite-url">nokiatech.github.io</span></span>
+</a>
 <p>JPEGやHEICには撮影日時・カメラ機種・位置情報などのExifメタデータが埋め込まれています。SNSやメールで写真を共有する前に確認したい場合は「<a href="exif-info.html">写真のExif位置情報を確認・削除する方法</a>」を参照してください。</p>
 <h2 id="sec8">使い分けまとめ</h2>
 <table class="spec-table">
 <tr><th>用途</th><th>推奨形式</th><th>理由</th></tr>
 <tr><td>Amazon・楽天の商品写真</td><td>JPEG</td><td>写真のファイルサイズを抑えやすい。PNGなどにも対応</td></tr>
 <tr><td>透過背景の商品カットアウト</td><td>PNG</td><td>透過対応、ロゴ合成用途</td></tr>
-<tr><td>Webサイト表示速度を上げたい</td><td>WebP</td><td>同画質でファイルサイズ削減</td></tr>
+<tr><td>Webサイト表示速度を上げたい</td><td>WebP</td><td>同画質でファイルサイズ削減。さらに軽くしたい場合はAVIF</td></tr>
 <tr><td>商品撮影の元データ保存</td><td>RAW</td><td>後から現像・色調補正できる</td></tr>
 <tr><td>SNSへの投稿</td><td>JPEG</td><td>汎用性が高く、SNS側で自動変換されることが多い</td></tr>
 </table>
@@ -307,7 +328,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <span class="cite-ico ext">↗</span>
 <span class="cite-body"><span class="cite-title">商品検索・SNS対策に！「商品画像登録ガイドライン」徹底対応｜RMSサービススクエア</span><span class="cite-url">service.rms.rakuten.co.jp</span></span>
 </a>
-<p>この記事ではEC業務でよく使う形式を中心にまとめたが、プロのレタッチ現場ではTIFF・PSD・HEICなども用途に応じて使い分けられている。東京レタッチのnoteでは印刷入稿やグッズ制作を含めた8形式の比較が解説されている。</p>
+<p>この記事ではEC業務でよく使う形式を中心にまとめましたが、印刷や画像編集ではTIFF・PSDなども使われます。印刷入稿やグッズ制作を含めた8形式の比較は、東京レタッチのnoteで解説されています。</p>
 <a class="cite-card" href="https://note.com/tokyo_retouch/n/n2bb1d01e0599" rel="noopener noreferrer" target="_blank">
 <span class="cite-ico ext">T</span>
 <span class="cite-body">
@@ -339,7 +360,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </div>
 <div class="faq-item">
 <div class="fq">Q. iPhoneで撮った写真のHEICファイルをJPEGにするには？</div>
-<div class="fa">A. 設定 → カメラ → フォーマット → 「互換性優先」を選ぶと、以降の撮影がJPEGで保存されます。既存のHEICファイルはMacの場合プレビューで書き出し可能、Windowsの場合はオンラインの変換ツールやMicrosoft Storeの「HEIF画像拡張機能」を使います。</div>
+<div class="fa">A. 設定 → カメラ → フォーマット → 「互換性優先」を選ぶと、以降の撮影がJPEGで保存されます。既存のHEICファイルはMacの場合プレビューで書き出し可能、WindowsではMicrosoft Storeの「HEIF画像拡張機能」（無料）を入れると表示できます。Microsoftの案内では、写真だけでも「HEVCビデオ拡張機能」（有料）が必要とされています。</div>
 </div>
 </div>
 
